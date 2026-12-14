@@ -27,6 +27,10 @@ for (const file of ['measurements.json', 'home-icon.svg', 'artwork/botanical-pai
 // Version E (ap. 6 + 7): a self-contained static viewer, published as-is under /version-e/.
 cpSync(resolve(root, 'public/version-e'), resolve(output, 'version-e'), {recursive: true});
 assert.ok(existsSync(resolve(output, 'version-e/index.html')), 'The version E viewer is exported.');
+
+// Version F (ap. 6 + 7, existing walls kept; F1 our kitchen, F2 the designers' kitchen): self-contained, published under /version-f/.
+cpSync(resolve(root, 'public/version-f'), resolve(output, 'version-f'), {recursive: true});
+assert.ok(existsSync(resolve(output, 'version-f/index.html')), 'The version F viewer is exported.');
 assert.ok(!existsSync(resolve(output, 'plans')), 'The original plan documents are excluded.');
 const html = readFileSync(resolve(output, 'index.html'), 'utf8');
 assert.ok(html.includes('Acasă, împreună'), 'The Romanian home page is present.');
