@@ -2459,6 +2459,7 @@ export function buildHome(artwork, layout = 'original') {
             // ---------- click-to-open units (shared by D/E and F). Runtime (hover, click, animation, labels): lib/kitchen-units.js; label text: lib/kitchen-labels.js.
             // units = one spec per moving front (see the D kitchen below); ISLAND = the flute grid of a fluted island, or null; text = Map id -> { label, sub }.
             const buildUnits = (units, ISLAND, text)=>{
+                globalThis.__unitSpecs = units.map((u)=>({ id: u.id, rect: u.rect, face: u.face, y0: u.y0, y1: u.y1, kind: u.kind })); // read by the design harness
                 const dark = mat('#4b4238', .9), carcass = mat('#efe9df', .85), steel = mat('#dfe6e6', .4), pal = [mat('#c9b48e'), mat('#8f9b7a'), mat('#b8775a'), mat('#e6dccb'), mat('#6d6252'), mat('#d8c7a0'), mat('#9aa7a8'), white];
                 const W = 'W', E = 'E', N = 'N', S = 'S';
                 const M = { sage, sageDeep, kOak, kWhite, oakF, black, oak: kOak, cream: kWhite, lightOak, kFlute }, ROT = { N: Math.PI, S: 0, W: -Math.PI / 2, E: Math.PI / 2 }, SGN = { N: -1, S: 1, W: 1, E: -1 };
@@ -3024,6 +3025,7 @@ export function buildHome(artwork, layout = 'original') {
                     box(1.75, 1.185, 9.888, 3.5, .53, .02, kStone).name = 'Splash, light stone';
                     box(.13, 1.925, 9.74, .26, .95, .32, kWhite, upper); box(2.16, 1.925, 9.74, 2.60, .95, .32, kWhite, upper);
                     box(3.48, 1.925, 9.74, .04, .95, .32, kWhite, upper).name = 'Wall-cabinet filler';
+                    box(3.80, 1.925, 9.60, .60, .95, .60, kWhite, upper).name = 'Corner wall cabinet 60x60, flush with the oven column (over the blind corner unit)'; box(3.80, 1.444, 9.60, .56, .006, .56, glow, upper);
                     box(.56, 1.97, 9.74, .60, .86, .32, kWhite, upper).name = 'Hood (integrated, ducted W)'; box(.56, 1.53, 9.74, .58, .02, .30, steelF, upper); box(.56, 1.518, 9.70, .5, .004, .2, glow, upper);
                     box(1.75, 1.443, 9.62, 3.4, .01, .03, glow, upper);
                     box(.56, .927, 9.60, .58, .012, .5, black, furniture, .01).name = 'Hob 60';
@@ -3032,7 +3034,7 @@ export function buildHome(artwork, layout = 'original') {
                     rectObstacle(run.x, run.z, run.w, run.d, 0, 'Kitchen run');
                     addLight(1.7, 2.2, 9.35, 5);
                     fitted([3.38, 7.72, 4.10, 8.67], 'W', 'Fridge column 72x95', 2.4, kWhite);
-                    fitted([3.50, 8.67, 4.10, 9.30], 'W', 'Oven column (oven 60 + compact 45)', 2.4, kWhite);
+                    fitted([3.50, 8.67, 4.10, 9.30], 'W', 'Oven column (one oven 60, as drawn)', 2.4, kWhite);
                     box(3.494, 1.25, 9.28, .012, 2.3, .04, kWhite).name = 'Oven column filler';
                     // island 190: top 99 deep to Z 8.30, base 52
                     // REFINED (same size, position, overhang and stools as the designers drew): reeded light oak on the base's three
@@ -3062,13 +3064,13 @@ export function buildHome(artwork, layout = 'original') {
                         ...[[0, .26, 'wall-1'], [.86, 1.46, 'wall-2'], [1.46, 2.26, 'wall-3'], [2.26, 2.86, 'wall-4']].map(([a, b, id], i)=>(
                             { id, rect: [a, 9.58, b, 9.9], face: N, y0: 1.45, y1: 2.40, kind: 'door', hinge: 'T', m: 'cream', shelves: [1.75, 2.08], seed: i })),
                         { id: 'wall-5', rect: [2.86, 9.58, 3.46, 9.9], face: N, y0: 1.45, y1: 2.40, kind: 'door', hinge: 'R', m: 'cream', shelves: [1.75, 2.08], seed: 4 },
+                        { id: 'wall-6', rect: [3.50, 9.30, 4.10, 9.90], face: W, y0: 1.45, y1: 2.40, kind: 'door', hinge: 'R', m: 'cream', shelves: [1.75, 2.08], seed: 5 },
                         { id: 'f2-pullout', rect: [3.38, 7.72, 4.1, 8.07], face: W, y0: .03, y1: T1, kind: 'pullout', m: 'cream', out: .50, fill: 'larder', shelves: [.25, .65, 1.05, 1.45, 1.85] },
                         { id: 'fridge', rect: [3.38, 8.07, 4.1, 8.67], face: W, y0: .10, y1: 1.88, kind: 'door', hinge: 'R', m: 'cream', handle: 'v', fill: 'fridge', shelves: [.45, .8, 1.15, 1.5] },
                         { id: 'fridge-top', rect: [3.38, 8.07, 4.1, 8.67], face: W, y0: 1.88, y1: T1, kind: 'door', hinge: 'T', m: 'cream', shelves: [2.1] },
                         { id: 'oven-drawer', rect: OC, face: W, y0: .10, y1: .80, kind: 'drawer', m: 'cream', out: .45, fill: 4, seed: 2 },
                         { id: 'oven', rect: OC, face: W, y0: .80, y1: 1.40, kind: 'appliance', m: 'black', glow: true },
-                        { id: 'oven-2', rect: OC, face: W, y0: 1.40, y1: 1.85, kind: 'appliance', m: 'black', glow: true },
-                        { id: 'oven-top', rect: OC, face: W, y0: 1.85, y1: T1, kind: 'door', hinge: 'T', m: 'cream', shelves: [2.1], seed: 3 },
+                        { id: 'oven-top', rect: OC, face: W, y0: 1.42, y1: T1, kind: 'door', hinge: 'R', m: 'cream', shelves: [1.75, 2.1], seed: 3 },
                         ...[[.72, 1.67, 'f2-island-1', 2, 'veg'], [1.67, 2.62, 'f2-island-2', 4, 1]].flatMap(([a, b, id, sT, sB])=>[
                             { id: id + '-top', rect: [a, 7.78, b, 8.30], face: S, y0: .61, y1: .89, kind: 'drawer', m: 'lightOak', flute: true, out: .30, fill: 4, seed: sT },
                             { id: id + '-low', rect: [a, 7.78, b, 8.30], face: S, y0: .11, y1: .60, kind: 'drawer', m: 'lightOak', flute: true, out: .45, fill: sB === 'veg' ? 'veg' : 4, seed: +sB || 0 }]),
@@ -3082,19 +3084,12 @@ export function buildHome(artwork, layout = 'original') {
                 obstacle(1.93, 5.67, 2.2, 1.0, 'Dining table', true);
                 for (const x of [1.29, 1.93, 2.57]) { chair(x, 4.98, 0, linen, false, 'Dining chair'); chair(x, 6.36, Math.PI, linen, false, 'Dining chair'); }
                 chair(3.15, 5.67, -Math.PI / 2, linen, false, 'Dining chair');
-                // BESPOKE: window bench, wall to wall on the W wall (office wall Z 4.33 to the column Z 7.50), seat at the 0.45 datum, drawers below
-                // (table linen, the game overflow); seats two at the table end, more when 8+ come. Back cushions against the wall and the sill.
-                { const BZ = designers ? 6.95 : 7.50; // F2: the designers' island reaches X 0.72 at Z 7.33, so the bench stops at the window jamb (6.90) + 5 cm
-                  const wb = rbox([.00, 4.33, .48, BZ], .08, .40, lightOak, .006); wb.name = `Window bench ${Math.round((BZ - 4.33) * 100)}x48, oak, drawers`; wb.userData.spec = { type: 'joinery', top: .45 };
-                  rbox([.00, 4.33, .43, BZ], 0, .08, mat('#4b4036', .85), .004); rbox([.01, 4.35, .47, BZ - .02], .40, .48, linen, .05).name = 'Bench cushion, linen';
-                  { const nd = Math.round((BZ - 4.33) / .8), dw = (BZ - 4.33) / nd; for (let i = 1; i < nd; i++) box(.482, .24, 4.33 + i * dw, .004, .28, .004, seam, furniture); for (let i = 0; i < nd; i++) box(.488, .24, 4.33 + (i + .5) * dw, .008, .012, .16, lightOak, furniture); }
-                  for (const [z, c] of [[4.62, linen], [5.40, sage], [5.95, cream], [BZ - .30, linen]]) box(.10, .68, z, .16, .40, .46, c, furniture, .07);
-                  block([.00, 4.33, .48, BZ], 'Window bench'); }
+                chair(.71, 5.67, Math.PI / 2, linen, false, 'Dining chair'); // window bench removed (Dec 15): it blocked the glass and left 35 cm to the table
                 box(1.93, 1.5, 5.67, 1.6, .1, .1, mat('#f6eedd', .95), upper, .04).name = 'Linear pendant 160'; box(1.93, 1.449, 5.67, 1.5, .006, .07, glow, upper);
                 for (const k of [-1, 1]) cylinder(1.93 + k * .7, 2.1, 5.67, .003, 1.2, black, upper);
                 addLight(1.93, 1.6, 5.67, 7);
                 rbox([.43, 4.77, 3.43, 6.57], 2.55, 2.7, plaster, .3, upper).name = 'Ceiling raft, hidden LED cove'; rbox([.48, 4.82, 3.38, 6.52], 2.545, 2.552, glow, .28, upper);
-                box(2.15, .012, 5.675, 3.20, .015, 2.60, jute, furniture, .05).name = 'Jute rug 320x260 (stops at the bench, chairs stay on it pulled out)';
+                box(1.93, .012, 5.675, 3.44, .015, 2.60, jute, furniture, .05).name = 'Jute rug 344x260, centred on the table (chairs stay on it pulled out)';
                 art(1.93, 1.75, 4.35, 1.5, 1.0, 0); // on her office's S wall, faces the table
                 oliveTree(5.83, 3.43, 1.8);
 
