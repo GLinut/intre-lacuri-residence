@@ -2951,31 +2951,38 @@ export function buildHome(artwork, layout = 'original') {
                     const run = C([0, 9.2, 2.85, 9.9]);
                     box(run.x, .49, run.z, run.w, .78, run.d, kWhite); box(run.x, .05, run.z0 + .06, run.w - .02, .1, .03, glow);
                     box(run.x, .9, run.z, run.w + .01, .04, run.d + .01, kStone, furniture, .006).name = 'Worktop, light stone';
-                    box(run.x, 1.17, run.z1 - .01, run.w, .5, .02, kStone).name = 'Splash, light stone';
-                    box(1.45, 1.445, 9.825, 2.5, .03, .15, kStone, furniture, .006).name = 'Stone ledge';
+                    box(run.x, 1.235, run.z1 - .01, run.w, .63, .02, kStone).name = 'Splash, light stone, full height to the uppers';
+                    // REFINED: one calm wall. Handle-less push-open uppers from 1.55 to the ceiling over the whole run (35 deep), the hood
+                    // hidden in the unit over the hob; LED line under them; same 3 mm shadow gaps as the base and the tall columns.
+                    { const UZ0 = 9.55, UZ1 = 9.90, UY0 = 1.55; const up = rbox([0, UZ0, 2.85, UZ1], UY0, 2.70, kWhite, .004); up.name = 'Uppers to the ceiling, push-open (hood inside, over the hob)'; up.userData.spec = { type: 'joinery', top: 2.70 };
+                      for (const x of [.20, 1.00, 1.60, 2.225]) box(x, (UY0 + 2.70) / 2, UZ0 - .002, .004, 2.70 - UY0 - .02, .006, mat('#cfc8bc', .9), upper);
+                      box(1.425, UY0 - .006, UZ0 + .03, 2.81, .006, .03, glow, upper); addLight(1.425, 1.4, 9.4, 3);
+                      box(.60, UY0 - .004, 9.72, .60, .004, .28, mat('#9aa0a0', .4), upper).name = 'Hood glass edge (slide-out, inside the upper)'; }
                     box(.60, .927, 9.525, .78, .012, .5, black, furniture, .01).name = 'Hob 80 (flex induction)';
                     for (const xx of [-.22, 0, .22]) for (const zz of [-.12, .12]){ const ring = mesh(new T.TorusGeometry(.07, .004, 5, 28), mat('#8a918a')); ring.rotation.x = -Math.PI / 2; ring.position.set(.60 + xx * .85, .936, 9.525 + zz); }
-                    rbox([.10, 9.40, 1.10, 9.90], 1.55, 2.7, plaster, .06, upper).name = 'Hood box, limewash (ducted W)'; box(.60, 1.555, 9.65, .9, .01, .42, glow, upper);
                     sink(2.0, .92, 9.525, .7, .44, Math.PI);
                     rectObstacle(run.x, run.z, run.w, run.d, 0, 'Cooking run');
                     addLight(1.45, 2.2, 9.3, 5);
-                    fitted([2.85, 9.2, 3.45, 9.9], 'N', 'Fridge column 60 (~300 L)', 2.4, kWhite);
-                    fitted([3.45, 9.2, 4.05, 9.9], 'N', 'Freezer column 60 (~210 L)', 2.4, kWhite);
+                    fitted([2.85, 9.2, 3.45, 9.9], 'N', 'Fridge column 60 (~300 L), to the ceiling', 2.70, kWhite);
+                    fitted([3.45, 9.2, 4.05, 9.9], 'N', 'Freezer column 60 (~210 L), to the ceiling', 2.70, kWhite);
                     box(4.075, 1.35, 9.55, .05, 2.7, .7, kWhite).name = 'Filler'; block([4.05, 9.2, 4.10, 9.9], 'Filler');
                     wallPiece([3.85, 7.72, 4.13, 8.18], 'Pilaster cladding the pipe box');
-                    // island 180x95 racetrack, R 0.475, centred (1.93, 7.675)
-                    rbox([1.07, 7.24, 2.79, 8.11], .1, .88, kOak, .435).name = 'Island 180x95, fluted light oak';
-                    rbox([1.11, 7.28, 2.75, 8.07], 0, .1, mat('#5a4c3d', .8), .395);
-                    rbox([1.01, 7.18, 2.85, 8.17], .87, .92, kStone, .495).name = 'Island top, light stone 5 cm, eased edge';
-                    { const r = .435, cx0 = 1.505, cx1 = 2.355, cz = 7.675;
-                      for (let a = .055; a < Math.PI; a += .055) { cylinder(cx1 + Math.sin(a) * r, .49, cz - Math.cos(a) * r, .0125, .76, kFlute); cylinder(cx0 - Math.sin(a) * r, .49, cz - Math.cos(a) * r, .0125, .76, kFlute); } }
-                    rbox([1.11, 7.28, 2.75, 8.07], .02, .03, glow, .395);
-                    obstacle(1.93, 7.675, 1.8, .95, 'Island', true);
-                    for (const x of [1.53, 1.93, 2.33]) globe(x, 7.675, 1.70);
-                    addLight(1.93, 1.9, 7.675, 4);
-                    cylinder(1.93, .96, 7.675, .16, .08, clay, furniture, .1).name = 'Fruit bowl';
+                    // REFINED island 180x87: crisp rectangle (R 3 cm), 2 cm light-stone top with a 1 cm reveal, reeded light oak on all four
+                    // sides, 8 cm recessed dark plinth. On the table axis (X 1.93). Storage on both long sides over its full length.
+                    const IX0 = 1.03, IX1 = 2.83, IZ0 = 7.24, IZ1 = 8.11;
+                    rbox([IX0, IZ0, IX1, IZ1], .08, .90, kOak, .03).name = 'Island 180x87, reeded light oak';
+                    rbox([IX0 + .06, IZ0 + .06, IX1 - .06, IZ1 - .06], 0, .08, mat('#4b4036', .85), .02);
+                    rbox([IX0 - .01, IZ0 - .01, IX1 + .01, IZ1 + .01], .90, .92, kStone, .035).name = 'Island top, light stone 2 cm';
+                    for (let z = IZ0 + .03; z <= IZ1 - .03; z += .025) for (const x of [IX0 - .005, IX1 + .005]) cylinder(x, .49, z, .0125, .80, kFlute);
+                    obstacle(1.93, 7.675, IX1 - IX0, IZ1 - IZ0, 'Island', true);
+                    // three small opal pendants, one height (bottoms 70 cm over the top), evenly on the island axis
+                    for (const x of [1.43, 1.93, 2.43]) { cylinder(x, 2.21, 7.675, .004, .98, black, upper); sphere(x, 1.71, 7.675, .11, mat('#f4efe6', .5), upper, 1, .9, 1).name = 'Opal pendant 22'; sphere(x, 1.70, 7.675, .04, glow, upper); }
+                    addLight(1.93, 1.6, 7.675, 4);
+                    // styling: an oak board and a small stoneware vase with an olive sprig, off-centre
+                    rbox([2.15, 7.45, 2.60, 7.75], .92, .945, lightOak, .02).name = 'Oak board'; cylinder(1.55, 1.005, 7.60, .045, .17, mat('#d9d0c0', .7), furniture, .035).name = 'Stoneware vase';
+                    for (let k = 0; k < 3; k++) { const st = cylinder(1.55 + (k - 1) * .02, 1.18, 7.60, .003, .2, mat('#6b7a55'), furniture); st.rotation.z = (k - 1) * .3; }
                     // F1 units (i10), verbatim
-                    ISLAND = { N: 7.24, S: 8.11, x0: 1.505, x1: 2.355, step: .025, y0: .11, y1: .87 };
+                    ISLAND = { N: IZ0, S: IZ1, x0: IX0 + .015, x1: IX1 - .015, step: .025, y0: .11, y1: .89 };
                     const rows3 = [[B1 - .15, B1], [B0 + .305, B1 - .15], [B0, B0 + .305]];
                     const drawers3 = (id, a, b, ys, extra)=>ys.map(([y0, y1], i)=>({ id: Array.isArray(id) ? id[i] : id, rect: [a, 9.2, b, 9.9], face: N, y0, y1, kind: 'drawer', m: 'kWhite', handle: 'bar', ...extra[i] }));
                     kitchen = [
@@ -2987,16 +2994,14 @@ export function buildHome(artwork, layout = 'original') {
                         { id: 'dw', rect: [1.00, 9.2, 1.60, 9.9], face: N, y0: B0, y1: B1, kind: 'door', hinge: 'B', m: 'kWhite', fill: 'racks' },
                         { id: 'sink', rect: [1.60, 9.2, 2.40, 9.9], face: N, y0: B0, y1: B1, kind: 'door', hinge: 'R', m: 'kWhite', fill: 'bins' },
                         ...drawers3(['dry-top', 'dry-mid', 'dry-low'], 2.40, 2.85, rows3, [{ out: .36, fill: 7, seed: 1 }, { out: .36, fill: 4, seed: 3 }, { out: .36, fill: 3, seed: 5 }]).map(u=>({ ...u, rect: [2.40, 9.2, 2.85, 9.6] })),
-                        { id: 'ledge', rect: [.20, 9.75, 2.70, 9.9], face: N, y0: 1.43, y1: 1.62, kind: 'appliance', ghost: true },
-                        { id: 'fridge', rect: [2.85, 9.2, 3.45, 9.9], face: N, y0: .10, y1: 1.88, kind: 'door', hinge: 'R', handle: 'v', fill: 'fridge', shelves: [.45, .8, 1.15, 1.5] },
-                        { id: 'fridge-top', rect: [2.85, 9.2, 3.45, 9.9], face: N, y0: 1.88, y1: T1, kind: 'door', hinge: 'T', shelves: [2.1] },
+                                                { id: 'fridge', rect: [2.85, 9.2, 3.45, 9.9], face: N, y0: .10, y1: 1.88, kind: 'door', hinge: 'R', handle: 'v', fill: 'fridge', shelves: [.45, .8, 1.15, 1.5] },
+                        { id: 'fridge-top', rect: [2.85, 9.2, 3.45, 9.9], face: N, y0: 1.88, y1: 2.69, kind: 'door', hinge: 'T', shelves: [2.1, 2.4] },
                         { id: 'freezer', rect: [3.45, 9.2, 4.05, 9.9], face: N, y0: .10, y1: 1.88, kind: 'door', hinge: 'L', deg: 90, handle: 'v', fill: 'fridge', shelves: [.35, .6, .85, 1.1, 1.35, 1.6] },
-                        { id: 'freezer-top', rect: [3.45, 9.2, 4.05, 9.9], face: N, y0: 1.88, y1: T1, kind: 'door', hinge: 'T', shelves: [2.1] },
-                        ...[[1.505, 1.93, 'island-1', 2, 'veg'], [1.93, 2.355, 'island-2', 4, 1]].flatMap(([a, b, id, sT, sB])=>[
+                        { id: 'freezer-top', rect: [3.45, 9.2, 4.05, 9.9], face: N, y0: 1.88, y1: 2.69, kind: 'door', hinge: 'T', shelves: [2.1, 2.4] },
+                        ...[[1.03, 1.48, 'island-1', 2, 'veg'], [1.48, 1.93, 'island-1', 6, 'veg'], [1.93, 2.38, 'island-2', 4, 1], [2.38, 2.83, 'island-2', 3, 2]].flatMap(([a, b, id, sT, sB])=>[
                             { id: id + '-top', rect: [a, ISLAND.N, b, ISLAND.S], face: S, y0: .61, y1: ISLAND.y1, kind: 'drawer', m: 'lightOak', flute: true, out: .30, fill: 4, seed: sT },
                             { id: id + '-low', rect: [a, ISLAND.N, b, ISLAND.S], face: S, y0: ISLAND.y0, y1: .60, kind: 'drawer', m: 'lightOak', flute: true, out: .45, fill: sB === 'veg' ? 'veg' : 4, seed: +sB || 0 }]),
-                        { id: 'island-n1', rect: [1.505, ISLAND.N, 1.93, ISLAND.S], face: N, y0: ISLAND.y0, y1: ISLAND.y1, kind: 'door', hinge: 'R', m: 'lightOak', flute: true, shelves: [.3, .55], seed: 2 },
-                        { id: 'island-n2', rect: [1.93, ISLAND.N, 2.355, ISLAND.S], face: N, y0: ISLAND.y0, y1: ISLAND.y1, kind: 'door', hinge: 'L', m: 'lightOak', flute: true, shelves: [.3, .55], seed: 5 },
+                        ...[[1.03, 1.48, 'R'], [1.48, 1.93, 'L'], [1.93, 2.38, 'R'], [2.38, 2.83, 'L']].map(([a, b, hg], i)=>({ id: i < 2 ? 'island-n1' : 'island-n2', rect: [a, ISLAND.N, b, ISLAND.S], face: N, y0: ISLAND.y0, y1: ISLAND.y1, kind: 'door', hinge: hg, m: 'lightOak', flute: true, shelves: [.3, .55], seed: 2 + i })),
                         ...coffeeWall,
                     ];
                 } else {
