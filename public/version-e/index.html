@@ -19,7 +19,6 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1
 .group button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 .group button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .num{font-weight:600;margin-right:4px;opacity:.8}
-.title{display:flex;align-items:center;padding:7px 11px;min-height:36px;border-radius:7px;background:var(--accent);color:var(--accent-ink)}
 .note{position:absolute;left:12px;bottom:12px;max-width:min(560px,calc(100% - 24px));background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--muted);font-size:13px}
 .note strong{color:var(--ink)}
 .rooms{position:absolute;right:12px;bottom:12px;max-height:50vh;overflow:auto;pointer-events:auto}
@@ -39,7 +38,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1
 <div id="app">
  <div id="view" aria-label="Model 3D interactiv al apartamentelor 6 și 7"></div>
  <div class="bar">
-  <div class="group"><span class="title"><span class="num">E</span>Daybed de citit</span></div>
+  <div class="group" id="layouts" role="group" aria-label="Variantă de amenajare"></div>
   <div class="group" id="modes" role="group" aria-label="Vedere">
    <button data-mode="overview" aria-pressed="true">3D</button>
    <button data-mode="plan" aria-pressed="false">Plan</button>
@@ -52,7 +51,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1
   </div>
  </div>
  <div class="rooms"><div class="group" id="rooms" role="group" aria-label="Încăperi"></div></div>
- <div class="note"><strong>E · Daybed de citit</strong> – la fel ca D, dar biroul ei nu mai are nici banca de la fereastră, nici canapeaua extensibilă. Un daybed de 90×200, lângă fereastră, e locul ei de citit; pentru oaspeți se trage a doua saltea de dedesubt (click pe ea). Fereastra rămâne liberă. Dulapul de jocuri din peretele de cafea e acum bibliotecă deschisă, iar cele 10–20 de jocuri stau în bufet.<br><span style="font-size:12px">Model 3D: <a href="https://github.com/alex-alecu/intre-lacuri-residence" style="color:inherit">alex-alecu/intre-lacuri-residence</a> · versiunea E (ap. 6 + 7) adăugată peste el.</span></div>
+ <div class="note" id="note"></div>
  <div id="walkhint"><div>W A S D sau săgeți pentru mers · mouse pentru privit · Shift = mai repede · Esc = ieșire</div><button id="startwalk">Începe plimbarea</button></div>
  <div class="touchpad" id="touchpad">
   <span></span><button data-k="KeyW" aria-label="Înainte">▲</button><span></span>
@@ -62,24 +61,56 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1
 <script type="module">
 globalThis.BASE_PATH = new URL('.', location.href).pathname.replace(/\/$/, '');
 import {HomeScene} from './lib/home-scene.js';
+import {layoutOptions, isLayoutVersion} from './lib/layouts.js';
 
+const params = new URLSearchParams(location.search);
+let layout = params.get('layout');
+if (layout !== 'luxE') layout = 'luxE';
+const notes = {
+ original: '<strong>01 · Original</strong> – varianta inițială din modelul public (living în vest, bucătărie în est).',
+ suite: '<strong>02 · Dormitor + dressing</strong> – variantă din modelul public.',
+ social: '<strong>03 · Living + dining în ap. 7</strong> – variantă din modelul public.',
+ luxF1: '<strong>F1 · Bucătăria noastră</strong> – planul designerilor, adus în 3D și finisat ca E. Livingul e în ap. 7: canapeaua L își întoarce spatele spre hol, iar TV-ul de 75" tip tablou stă pe un perete oliv, cu baghete. Daybed-ul ei de citit e la fereastra de est. Dormitorul e camera de nord a ap. 7. Biroul ei are canapea extensibilă, birou cu fața spre sud și Biblioteca. Biroul lui are rack, bicicletă și un perete de lamele de stejar. Bucătăria: blatul alb merge până în colț și se termină cu frigiderul și congelatorul, iar insula canelată de 180×95 e pe axa mesei. În locul coloanei designerilor e peretele de cafea și cămară, cu nișă arcuită.',
+ luxF2: '<strong>F2 · Bucătăria designerilor</strong> – la fel ca F1, dar bucătăria e cea a designerilor, cu fronturi crem: jolly, plită 60, mașina de vase, chiuveta 80, depozitare și colț LeMans, cu dulapuri suspendate deasupra. Coloana de frigider de 72 și coloana de cuptoare stau pe retur. Insula are 190 și 3 scaune. Culoarul are acum 1,00, iar coliziunile din colț sunt rezolvate cu panouri de închidere. Peretele de cafea și cămară e același ca în F1.',
+ luxE: '<strong>E · Daybed de citit</strong> – la fel ca D, dar biroul ei nu mai are nici banca de la fereastră, nici canapeaua extensibilă. Un daybed de 90×200, lângă fereastră, e locul ei de citit; pentru oaspeți se trage a doua saltea de dedesubt (click pe ea). Fereastra rămâne liberă. Dulapul de jocuri din peretele de cafea e acum bibliotecă deschisă, iar cele 10–20 de jocuri stau în bufet.',
+ luxD: '<strong>D · Fără cămară</strong> – la fel ca C, dar fără cămara walk-in. Peretele de gătit are 5 m, cu coloane pentru cuptoare și frigider lângă intrare. Insula e liberă de jur împrejur, ovală ca masa și pe aceeași axă; proviziile stau într-un dulap de cămară puțin adânc.',
+ lux: '<strong>C · Trei uși</strong> – ap. 6 e partea de zi, ap. 7 cea liniștită. Biroul ei e lângă intrare; biroul lui (cu sala lui mică) e în camera de la balconul ap. 7, iar dormitorul e în camera mare, cu peretele existent păstrat, la trei uși și ~10 m distanță. Bucătăria nu e loc de trecere, iar masa ovală servește și la cine, și la jocuri. Nișa de cafea și biblioteca sunt arcuite (holul nu mai are arcadă), Canapeaua L are 290 cm și privește spre un perete de cărți cu TV; ea are o bancă de citit între biblioteci, la fereastra biroului ei. Minimalism cald: stejar, salvie, in, lumină ascunsă.',
+ cA: '<strong>A · Camera lungă</strong> – o singură cameră de 42 m² spre vest: lounge la balcon, masă 200→260, bucătărie cu perete de gătit și bloc de stejar. Biroul 2 se deschide prin panouri glisante, iar de la ușă vezi 10 m. Ap. 7 e suita: birou, hol, dormitor în colțul de NE.',
+ cB: '<strong>B · Grădină + Snug</strong> – camera de la balcon devine birou/oaspeți care se deschide complet spre masă; camera de nord devine snug TV pe peretele plin. Bucătăria, intrarea și ap. 7 sunt ca în A.',
+ v7: '<strong>07 · Două aripi</strong> – ap. 6 e aripa de zi: o singură intrare, bucătărie cu cămară lângă frigider, masă, lounge. Ap. 7 e aripa privată: dormitor, dressing, baie cu cadă, birou-bibliotecă. Pereți redesenați curat; baia de vest are duș.',
+ v6: '<strong>06 · Calculat pe reguli</strong> – apa și curentul doar pe peretele de sud; insulă de lucru fără apă; masă 180–240 cu cel puțin 90 cm liberi pe toate laturile; lounge mai mic; cămară walk-in cu cafea lângă intrare; ușa ap. 7 zidită, dulapuri încorporate doar unde au un rost.',
+ v5: '<strong>05 · Bucătărie integrată</strong> – coloana înaltă lipită de peretele holului, plita pe perete, chiuveta în insulă, masă pentru 6 lângă fereastră, TV fără ferestre în spate, colț de cafea pe peretele băii. Așezat prin căutare recursivă.',
+ ours: '<strong>04 · Social deschis</strong> – zona socială deschisă în ap. 6 (bucătărie, insulă 2,80 m, masă de 8, lounge cu TV), birourile pe nord, dormitorul în fostul living din ap. 7.'
+};
 const view = document.getElementById('view');
 const hint = document.getElementById('walkhint');
 let scene;
 scene = new HomeScene(view, {
  onLock: v => { hint.style.display = (scene && scene.mode === 'walk' && !v) ? 'block' : 'none'; },
  onPosition: () => {}
-});
+}, layout);
 scene.last = performance.now(); scene.animate(scene.last);
 window.__scene = scene;
 
+const L = document.getElementById('layouts');
+function renderLayouts(){
+ L.innerHTML = '';
+ for (const o of layoutOptions.filter((o) => o.id === 'luxE')) {
+  const b = document.createElement('button');
+  b.setAttribute('aria-pressed', String(o.id === layout));
+  b.innerHTML = `<span class="num">${o.number}</span>${o.name}`;
+  b.onclick = () => { layout = o.id; scene.setLayout(layout); if (typeof applyInside === 'function') applyInside(); params.set('layout', layout); history.replaceState(null, '', '?' + params); renderLayouts(); renderRooms(); };
+  L.appendChild(b);
+ }
+ document.getElementById('note').innerHTML = (notes[layout] || '') + '<br><span style="font-size:12px">Model 3D: <a href="https://github.com/alex-alecu/intre-lacuri-residence" style="color:inherit">alex-alecu/intre-lacuri-residence</a> · versiunile C–F adăugate peste el.</span>';
+}
 function renderRooms(){
  const R = document.getElementById('rooms'); R.innerHTML = '';
  for (const r of scene.home.rooms.filter(r => r.primary)) {
   const b = document.createElement('button'); b.textContent = r.name; b.onclick = () => scene.goToRoom(r.id); R.appendChild(b);
  }
 }
-renderRooms();
+renderLayouts(); renderRooms();
 const modes = document.getElementById('modes');
 modes.addEventListener('click', e => {
  const m = e.target.closest('button')?.dataset.mode; if (!m) return;

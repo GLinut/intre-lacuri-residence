@@ -1,4 +1,4 @@
-// Resolve site files relative to this page, so the viewer works under any sub-path (e.g. /intre-lacuri-residence/version-e/).
+const basePath = (globalThis.BASE_PATH) || '';
 export function sitePath(path) {
-    return new URL('.' + path, document.baseURI).href;
+    return `${basePath}${path}`;
 }

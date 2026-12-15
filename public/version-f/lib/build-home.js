@@ -2586,35 +2586,37 @@ export function buildHome(artwork, layout = 'original') {
                 box(run.x, .49, run.z, run.w, .78, run.d, kWhite); box(run.x, .05, front + .06, run.w - .02, .1, .03, glow);
                 // the run's fronts are click-to-open units (below)
                 box(run.x, .9, run.z, run.w + .01, .04, run.d + .01, kStone, furniture, .006);
-                box(run.x, 1.17, run.z1 - .012, run.w, .5, .02, kStone);
-                box(1.7, 1.445, 9.825, 2.8, .03, .15, kStone, furniture, .006).name = 'Stone ledge';
+                box(run.x, 1.235, run.z1 - .012, run.w, .63, .02, kStone).name = 'Splash, light stone, full height to the uppers';
+                // REFINED (as F1): handle-less push-open uppers to the ceiling over the whole run, hood hidden over the hob, LED line under
+                { const UZ0 = 9.55, UZ1 = 9.90, UY0 = 1.55; const up = rbox([0, UZ0, 3.40, UZ1], UY0, 2.70, kWhite, .004); up.name = 'Uppers to the ceiling, push-open (hood inside, over the hob)'; up.userData.spec = { type: 'joinery', top: 2.70 };
+                  for (const x of [.30, 1.10, 1.85, 2.65]) box(x, (UY0 + 2.70) / 2, UZ0 - .002, .004, 2.70 - UY0 - .02, .006, mat('#cfc8bc', .9), upper);
+                  box(1.70, UY0 - .006, UZ0 + .03, 3.36, .006, .03, glow, upper); addLight(1.70, 1.4, 9.4, 3);
+                  box(.70, UY0 - .004, 9.72, .60, .004, .28, mat('#9aa0a0', .4), upper).name = 'Hood glass edge (slide-out, inside the upper)'; }
                 box(.70, .927, run.z, .78, .012, .5, black, furniture, .01).name = 'Hob 80 (flex induction)';
                 for (const xx of [-.22, 0, .22])for (const zz of [-.12, .12]){ const ring = mesh(new T.TorusGeometry(.07, .004, 5, 28), mat('#8a918a')); ring.rotation.x = -Math.PI / 2; ring.position.set(.70 + xx * .85, .936, run.z + zz); }
-                rbox([.20, 9.40, 1.20, 9.90], 1.55, 2.7, plaster, .06, upper).name = 'Hood box, limewash';
-                box(.70, 1.555, 9.65, .9, .01, .42, glow, upper);
                 sink(2.25, .92, run.z, .7, .44, Math.PI);
                 rectObstacle(run.x, run.z, run.w, run.d, 0, 'Cooking wall');
                 // the block [4.00-5.10, 7.40-9.90]: dresser N, ovens + larder W, shoes + brooms E (hall)
-                fitted([4.0, 7.40, 5.10, 7.75], 'N', 'Dresser (glasses, table linen)');
-                fitted([4.0, 8.20, 4.60, 8.80], 'W', 'Fridge 300 L (integrated)');
-                fitted([4.0, 8.80, 4.60, 9.20], 'W', 'Larder pull-out 40');
-                fitted([3.4, 9.20, 4.0, 9.90], 'N', 'Freezer 210 L (integrated), closes the run');
-                fitted([4.60, 8.20, 5.10, 9.20], 'E', 'Shoe cabinet (hall side)');
-                fitted([4.0, 9.20, 5.10, 9.90], 'E', 'Broom cupboard 70x110 (hall side)');
+                fitted([4.0, 7.40, 5.10, 7.75], 'N', 'Dresser (glasses, table linen), to the ceiling', 2.70);
+                fitted([4.0, 8.20, 4.60, 8.80], 'W', 'Fridge 300 L (integrated), to the ceiling', 2.70);
+                fitted([4.0, 8.80, 4.60, 9.20], 'W', 'Larder pull-out 40, to the ceiling', 2.70);
+                fitted([3.4, 9.20, 4.0, 9.90], 'N', 'Freezer 210 L (integrated), closes the run, to the ceiling', 2.70);
+                fitted([4.60, 8.20, 5.10, 9.20], 'E', 'Shoe cabinet (hall side), pale oak', 2.70, kFlute);
+                fitted([4.0, 9.20, 5.10, 9.90], 'E', 'Broom cupboard 70x110 (hall side), pale oak', 2.70, kFlute);
                 box(4.55, 1.35, 7.975, 1.1, 2.7, .45, oakF).name = 'Block cladding round the pipe box';
                 addLight(1.7, 2.2, 9.3, 5);
-                // island 215x95 racetrack, semicircle ends R47.5, on the table axis X 2.05 (owner's pick between 200x90 and 230x100)
-                rbox([1.015, 7.24, 3.085, 8.11], .1, .88, kOak, .435).name = 'Island 215x95, fluted light oak';
-                rbox([1.035, 7.26, 3.065, 8.09], 0, .1, mat('#5a4c3d', .8), .415);
-                rbox([.955, 7.18, 3.145, 8.17], .87, .92, kStone, .495).name = 'Island top, light stone 5 cm, eased edge';
-                { const r = .435, cx0 = 1.45, cx1 = 2.65, cz = 7.675;
-                  // the straight fluted faces (X 1.45-2.65) are the island's door and drawer fronts: built by the units below
-                  for (let a = .055; a < Math.PI; a += .055) { cylinder(cx1 + Math.sin(a) * r, .49, cz - Math.cos(a) * r, .0125, .76, kFlute); cylinder(cx0 - Math.sin(a) * r, .49, cz - Math.cos(a) * r, .0125, .76, kFlute); } }
-                rbox([1.055, 7.28, 3.045, 8.07], .02, .03, glow, .395);
-                obstacle(2.05, 7.675, 2.15, .95, 'Island', true);
-                for (const x of [1.45, 2.05, 2.65]) globe(x, 7.675, 1.70);
-                addLight(2.05, 1.9, 7.675, 4);
-                cylinder(2.05, .96, 7.675, .16, .08, clay, furniture, .1).name = 'Bowl';
+                // REFINED island 215x87 (as F1): crisp rectangle (R 3 cm), 2 cm stone top, reeded light oak on all four sides, recessed plinth,
+                // on the table axis X 2.05; storage along both long sides
+                const IX0 = .975, IX1 = 3.125, IZ0 = 7.24, IZ1 = 8.11;
+                rbox([IX0, IZ0, IX1, IZ1], .08, .90, kOak, .03).name = 'Island 215x87, reeded light oak';
+                rbox([IX0 + .06, IZ0 + .06, IX1 - .06, IZ1 - .06], 0, .08, mat('#4b4036', .85), .02);
+                rbox([IX0 - .01, IZ0 - .01, IX1 + .01, IZ1 + .01], .90, .92, kStone, .035).name = 'Island top, light stone 2 cm';
+                for (let z = IZ0 + .03; z <= IZ1 - .03; z += .025) for (const x of [IX0 - .005, IX1 + .005]) cylinder(x, .49, z, .0125, .80, kFlute);
+                obstacle(2.05, 7.675, IX1 - IX0, IZ1 - IZ0, 'Island', true);
+                for (const x of [1.45, 2.05, 2.65]) { cylinder(x, 2.21, 7.675, .004, .98, black, upper); sphere(x, 1.71, 7.675, .11, mat('#f4efe6', .5), upper, 1, .9, 1).name = 'Opal pendant 22'; sphere(x, 1.70, 7.675, .04, glow, upper); }
+                addLight(2.05, 1.6, 7.675, 4);
+                rbox([2.30, 7.45, 2.75, 7.75], .92, .945, lightOak, .02).name = 'Oak board'; cylinder(1.60, 1.005, 7.60, .045, .17, mat('#d9d0c0', .7), furniture, .035).name = 'Stoneware vase';
+                for (let k = 0; k < 3; k++) { const st = cylinder(1.60 + (k - 1) * .02, 1.18, 7.60, .003, .2, mat('#6b7a55'), furniture); st.rotation.z = (k - 1) * .3; }
                 // the coffee wall's south cupboard is an open bookshelf now (books first; the 10-20 board games live in the dresser)
                 { const x = 5.505; box(x - .002, 1.2, 5.225, .008, 2.34, .74, lightOak, furniture).name = 'Open bookshelf (oak-lined)';
                   for (const y of [.03, .45, .9, 1.35, 1.8, 2.25]) box(x - .03, y, 5.225, .06, .025, .74, lightOak, furniture);
@@ -2627,11 +2629,11 @@ export function buildHome(artwork, layout = 'original') {
                 // face = the side the front looks out of (N: plane z0, S: z1, W: x0, E: x1); hinge L/R as seen standing in front of it, B = drops down.
                 // Fronts that share an id are one item: they open together and show one label.
                 {
-                    const B0 = .11, B1 = .87, T1 = 2.40; // base run fronts, top of the tall fronts
+                    const B0 = .11, B1 = .87, T1 = 2.69; // base run fronts, top of the tall fronts (to the ceiling)
                     const W = 'W', E = 'E', N = 'N', S = 'S';
                     // island: the straight fluted faces (planes, flute grid). Fronts with flute:true carry the flutes on their part of
                     // the grid; any grid flute no front covers is built fixed. Change these when the island size changes.
-                    const ISLAND = { N: 7.24, S: 8.11, x0: 1.45, x1: 2.65, step: .025, y0: .11, y1: .87 };
+                    const ISLAND = { N: 7.24, S: 8.11, x0: .99, x1: 3.11, step: .025, y0: .11, y1: .89 };
                     const drawers3 = (id, a, b, ys, extra)=>ys.map(([y0, y1], i)=>({ id: Array.isArray(id) ? id[i] : id, rect: [a, 9.2, b, 9.9], face: N, y0, y1, kind: 'drawer', m: 'kWhite', handle: 'bar', ...extra[i] }));
                     const rows3 = [[B1 - .15, B1], [B0 + .305, B1 - .15], [B0, B0 + .305]]; // 15 / 30.5 / 30.5: pots need ~25 cm inside
                     const units = [
@@ -2648,8 +2650,7 @@ export function buildHome(artwork, layout = 'original') {
                         // freezer column closing the run (faces the island; hinged on its west edge so the door opens into the aisle, clear of the block)
                         { id: 'freezer', rect: [3.4, 9.2, 4.0, 9.9], face: N, y0: .10, y1: 1.88, kind: 'door', hinge: 'R', handle: 'v', fill: 'fridge', shelves: [.35, .6, .85, 1.1, 1.35, 1.6] },
                         { id: 'freezer-top', rect: [3.4, 9.2, 4.0, 9.9], face: N, y0: 1.88, y1: T1, kind: 'door', hinge: 'T', shelves: [2.1] },
-                        { id: 'ledge', rect: [.30, 9.72, 3.10, 9.9], face: N, y0: 1.43, y1: 1.62, kind: 'appliance', ghost: true },
-                        // fridge-freezer column [3.40, 9.20, 4.00, 9.90]: freezer drawers, fridge door hinged east, top cupboard lifts up
+                                                // fridge-freezer column [3.40, 9.20, 4.00, 9.90]: freezer drawers, fridge door hinged east, top cupboard lifts up
                         // oven column [4.00, 8.20, 4.60, 8.80], faces west
                         // tall larder pull-out [4.00, 8.80, 4.60, 9.20], faces west
                         // dresser [4.00, 7.40, 5.10, 7.75], faces north
@@ -2657,23 +2658,22 @@ export function buildHome(artwork, layout = 'original') {
                         { id: 'fridge', rect: [4.0, 8.2, 4.6, 8.8], face: W, y0: .10, y1: 1.88, kind: 'door', hinge: 'L', handle: 'v', fill: 'fridge', shelves: [.45, .8, 1.15, 1.5] },
                         { id: 'fridge-top', rect: [4.0, 8.2, 4.6, 8.8], face: W, y0: 1.88, y1: T1, kind: 'door', hinge: 'T', shelves: [2.1] },
                         { id: 'larder', rect: [4.0, 8.8, 4.6, 9.2], face: W, y0: .03, y1: T1, kind: 'pullout', out: .50, fill: 'pantry', shelves: [.25, .65, 1.05, 1.45, 1.85] },
-                        { id: 'broom', rect: [4.0, 9.2, 5.10, 9.9], face: E, y0: .03, y1: 2.37, kind: 'door', hinge: 'L', shelves: [1.95], seed: 2 },
-                        { id: 'dresser-up', rect: [4.0, 7.40, 4.55, 7.75], face: N, y0: 1.21, y1: 2.37, kind: 'door', hinge: 'R', shelves: [1.4, 1.8, 2.15], seed: 1 },
-                        { id: 'dresser-up', rect: [4.55, 7.40, 5.10, 7.75], face: N, y0: 1.21, y1: 2.37, kind: 'door', hinge: 'L', shelves: [1.4, 1.8, 2.15], seed: 4 },
+                        { id: 'broom', rect: [4.0, 9.2, 5.10, 9.9], face: E, y0: .03, y1: 2.69, m: 'kFlute', kind: 'door', hinge: 'L', shelves: [1.95], seed: 2 },
+                        { id: 'dresser-up', rect: [4.0, 7.40, 4.55, 7.75], face: N, y0: 1.21, y1: 2.69, kind: 'door', hinge: 'R', shelves: [1.4, 1.8, 2.15], seed: 1 },
+                        { id: 'dresser-up', rect: [4.55, 7.40, 5.10, 7.75], face: N, y0: 1.21, y1: 2.69, kind: 'door', hinge: 'L', shelves: [1.4, 1.8, 2.15], seed: 4 },
                         { id: 'dresser-books', rect: [4.0, 7.40, 4.55, 7.75], face: N, y0: .86, y1: 1.19, kind: 'door', hinge: 'R', shelves: [.88], seed: 2 },
                         { id: 'dresser-books', rect: [4.55, 7.40, 5.10, 7.75], face: N, y0: .86, y1: 1.19, kind: 'door', hinge: 'L', shelves: [.88], seed: 6 },
                         { id: 'dresser-linen', rect: [4.0, 7.40, 5.10, 7.75], face: N, y0: .45, y1: .85, kind: 'drawer', out: .28, fill: 6, seed: 3 },
                         { id: 'dresser-wine', rect: [4.0, 7.40, 5.10, 7.75], face: N, y0: .10, y1: .44, kind: 'drawer', out: .28, fill: 6, seed: 4 },
                         // hall side of the block (faces east, X 5.10)
-                        { id: 'shoes', rect: [4.60, 8.2, 5.10, 8.7], face: E, y0: .03, y1: 2.37, kind: 'door', hinge: 'R', shelves: [.3, .62, .94, 1.26, 1.58], seed: 3 },
-                        { id: 'shoes', rect: [4.60, 8.7, 5.10, 9.2], face: E, y0: .03, y1: 2.37, kind: 'door', hinge: 'L', shelves: [.3, .62, .94, 1.26, 1.58], seed: 0 },
+                        { id: 'shoes', rect: [4.60, 8.2, 5.10, 8.7], face: E, y0: .03, y1: 2.69, m: 'kFlute', kind: 'door', hinge: 'R', shelves: [.3, .62, .94, 1.26, 1.58], seed: 3 },
+                        { id: 'shoes', rect: [4.60, 8.7, 5.10, 9.2], face: E, y0: .03, y1: 2.69, m: 'kFlute', kind: 'door', hinge: 'L', shelves: [.3, .62, .94, 1.26, 1.58], seed: 0 },
                         // island, kitchen side (faces south): 2 stacks 60 wide round X 1.75 and 2.35, shallow drawer over deep drawer
-                        ...[[1.45, 2.05, 'island-1', 2, 'veg'], [2.05, 2.65, 'island-2', 4, 1]].flatMap(([a, b, id, sT, sB])=>[
+                        ...[[.975, 1.5125, 'island-1', 2, 'veg'], [1.5125, 2.05, 'island-1', 6, 'veg'], [2.05, 2.5875, 'island-2', 4, 1], [2.5875, 3.125, 'island-2', 3, 2]].flatMap(([a, b, id, sT, sB])=>[
                             { id: id + '-top', rect: [a, ISLAND.N, b, ISLAND.S], face: S, y0: .61, y1: ISLAND.y1, kind: 'drawer', m: 'lightOak', flute: true, out: .30, fill: 4, seed: sT },
                             { id: id + '-low', rect: [a, ISLAND.N, b, ISLAND.S], face: S, y0: ISLAND.y0, y1: .60, kind: 'drawer', m: 'lightOak', flute: true, out: .45, fill: sB === 'veg' ? 'veg' : 4, seed: +sB || 0 }]),
-                        // island, table side (faces north): two doors 60 wide, 2 shelves each
-                        { id: 'island-n1', rect: [1.45, ISLAND.N, 2.05, ISLAND.S], face: N, y0: ISLAND.y0, y1: ISLAND.y1, kind: 'door', hinge: 'R', m: 'lightOak', flute: true, shelves: [.3, .55], seed: 2 },
-                        { id: 'island-n2', rect: [2.05, ISLAND.N, 2.65, ISLAND.S], face: N, y0: ISLAND.y0, y1: ISLAND.y1, kind: 'door', hinge: 'L', m: 'lightOak', flute: true, shelves: [.3, .55], seed: 5 },
+                        // island, table side (faces north): four doors, 2 shelves each
+                        ...[[.975, 1.5125, 'R'], [1.5125, 2.05, 'L'], [2.05, 2.5875, 'R'], [2.5875, 3.125, 'L']].map(([a, b, hg], i)=>({ id: i < 2 ? 'island-n1' : 'island-n2', rect: [a, ISLAND.N, b, ISLAND.S], face: N, y0: ISLAND.y0, y1: ISLAND.y1, kind: 'door', hinge: hg, m: 'lightOak', flute: true, shelves: [.3, .55], seed: 2 + i })),
                         // coffee wall [5.51, 3.20, 6.06, 5.60], faces west: cups | niche with two drawers under it | games
                         { id: 'cups', rect: [5.51, 3.20, 6.06, 3.575], face: W, y0: .03, y1: 2.37, kind: 'door', hinge: 'L', shelves: [.45, .9, 1.35, 1.8], seed: 1 },
                         { id: 'cups', rect: [5.51, 3.575, 6.06, 3.95], face: W, y0: .03, y1: 2.37, kind: 'door', hinge: 'R', shelves: [.45, .9, 1.35, 1.8], seed: 3 },
@@ -2744,7 +2744,7 @@ export function buildHome(artwork, layout = 'original') {
             box(2.05, 1.5, 5.625, 1.6, .1, .1, paper, upper, .04).name = 'Linear paper pendant 160'; box(2.05, 1.449, 5.625, 1.5, .006, .07, glow, upper);
             for (const k of [-1, 1]) cylinder(2.05 + k * .7, 2.02, 5.625, .003, 1.05, black, upper);
             addLight(2.05, 1.6, 5.625, 8);
-            wovenRug(2.05, 5.625, 3.0, 2.3);
+            wovenRug(2.05, 5.625, 3.5, 2.40); // 60 cm past the table on the chair sides, 60 cm past each end
 
             const shelfBooks = (x0, x1, z, y, n, faceZ)=>{ for (let i = 0; i < n; i++){ const x = x0 + .03 + i * (x1 - x0 - .06) / n; box(x, y + .12, z, .028, .2 + (i % 3) * .025, .2, [sage, clay, cream, mat('#a1866b'), black, mat('#c9b48e')][(i * 7) % 6], furniture); } };
 
@@ -2755,17 +2755,29 @@ export function buildHome(artwork, layout = 'original') {
             box(2.625, 1.15, 1.037, 1.39, .77, .004, mat('#d9cfb8', .9), furniture);
             for (const [x, z, w, d, c] of [[2.35, 1.04, .5, .32, mat('#8f9b7a', .9)], [2.85, 1.04, .38, .44, mat('#c9a88a', .9)], [2.62, 1.041, .9, .03, mat('#6d6252', .9)]]) box(x, 1.12, z, w, d, .003, c, furniture);
             for (const x of [1.60, 3.65]) { box(x, 1.75, 1.03, .1, .16, .03, brass, upper, .01); cylinder(x, 1.85, 1.1, .07, .14, linen, upper); }
-            rbox([1.0, 2.90, 3.80, 3.80], 0, .05, lightOak, .1); rbox([1.0, 2.10, 1.90, 2.85], 0, .05, lightOak, .1);
-            rbox([.95, 2.85, 3.85, 3.85], .05, .42, boucle, .12).name = 'L sofa 290x180'; rbox([.95, 2.05, 1.95, 2.86], .05, .42, boucle, .15);
-            rbox([.95, 3.55, 3.85, 3.85], .42, .75, boucle, .1);
-            rbox([3.70, 2.85, 3.85, 3.55], .42, .55, boucle, .04); rbox([.95, 2.05, 1.05, 2.85], .42, .55, boucle, .04);
-            for (const x of [1.45, 2.40, 3.35]) box(x, .62, 3.45, .9, .4, .2, linen, furniture, .08);
-            for (const [x, c] of [[1.15, sage], [3.15, clay]]) box(x, .55, 3.32, .36, .36, .13, c, furniture, .06);
-            obstacle(2.4, 3.35, 2.9, 1.0, 'Sofa', true); obstacle(1.45, 2.45, 1.0, .8, 'Sofa chaise', true);
-            roundTable(2.85, 2.20, .35, .38, travertine);
-            box(2.45, .012, 2.25, 2.5, .015, 1.7, jute, furniture, .05);
+            // REFINED sectional (as F): long side 260 on the south, back to the book ledge; corner 92 + 2 x 75 seats + 18 arm; open chaise 80
+            // on the west, no back; depth 92, seat 43. Coffee table 130x60 in oak, 40 cm from both seat fronts; rug fills the zone.
+            { const SX0 = .95, SX1 = 3.55, SZ1 = 3.85, D = .92, RZ0 = 2.13, BK = .20, SH = .43, ARM = .18, SZ0 = SZ1 - D;
+              rbox([SX0 + .04, SZ0 + .04, SX1 - .04, SZ1 - .04], 0, .09, mat('#5a4c3d', .8), .08); rbox([SX0 + .04, RZ0 + .04, SX0 + D - .04, SZ0], 0, .09, mat('#5a4c3d', .8), .08);
+              const base = rbox([SX0, SZ0, SX1 - ARM + .02, SZ1], .09, .30, boucle, .10); base.name = 'Sectional 260x172 (cream boucle, modular)';
+              base.userData.spec = { type: 'sectional', long: SX1 - SX0, ret: SZ1 - RZ0, depth: D, seatH: SH, backH: .86, seatDepthLong: D - BK, seatDepthReturn: D - BK, modules: [D, .75, .75, SZ0 - RZ0], fronts: [{ axis: 'N', at: SZ0 }, { axis: 'E', at: SX0 + D }] };
+              rbox([SX0, RZ0, SX0 + D, SZ0 + .02], .09, .30, boucle, .10);
+              rbox([SX0, SZ1 - BK, SX1 - ARM, SZ1], .30, .66, boucle, .08).name = 'Sectional back (long)';
+              rbox([SX0, SZ0, SX0 + BK, SZ1], .30, .66, boucle, .08).name = 'Sectional back (corner only; the chaise is open)';
+              rbox([SX1 - ARM, SZ0, SX1, SZ1], .09, .60, boucle, .07).name = 'Sectional arm (one piece)';
+              const seats = [[SX0 + BK, SX0 + D], [SX0 + D, SX0 + D + .75], [SX0 + D + .75, SX1 - ARM]];
+              for (const [x0, x1] of seats) { rbox([x0 + .005, SZ0 + .01, x1 - .005, SZ1 - BK], .30, SH, boucle, .06); rbox([x0 + .02, SZ1 - BK - .18, x1 - .02, SZ1 - BK + .02], SH - .03, .86, boucle, .08); }
+              rbox([SX0 + .01, RZ0 + .01, SX0 + D - .01, SZ0 - .005], .30, SH, boucle, .06).name = 'Chaise cushion, full depth (open, no back)';
+              box(SX0 + .45, SH + .22, SZ1 - .38, .42, .38, .14, sage, furniture, .07); box(2.30, SH + .2, SZ1 - .40, .45, .36, .14, linen, furniture, .07); box(3.05, SH + .2, SZ1 - .40, .45, .36, .14, clay, furniture, .07);
+              box(SX0 + .55, SH + .03, 2.55, .55, .02, .65, mat('#b9b2a2', .98), furniture, .02).name = 'Throw on the chaise';
+              obstacle((SX0 + SX1) / 2, (SZ0 + SZ1) / 2, SX1 - SX0, D, 'Sectional', true); obstacle(SX0 + D / 2, (RZ0 + SZ0) / 2, D, SZ0 - RZ0, 'Sectional chaise', true);
+              rbox([2.27, 1.93, 3.57, 2.53], .32, .38, lightOak, .22).name = 'Coffee table 130x60, solid light oak'; rbox([2.41, 2.03, 3.43, 2.43], .02, .32, lightOak, .16); rbox([2.45, 2.07, 3.39, 2.39], 0, .02, mat('#5a4c3d', .8), .14); block([2.27, 1.93, 3.57, 2.53], 'Coffee table');
+              cylinder(2.60, .42, 2.20, .09, .07, clay, furniture, .07); for (let i = 0; i < 2; i++) box(3.20, .395 + i * .03, 2.25, .22, .028, .16, [sage, cream][i], furniture, .005);
+              roundTable(3.70, 3.40, .14, .50, lightOak); // side table in the 30 cm by the arm
+              box(2.40, .012, 2.45, 2.80, .015, 2.10, mat('#d9ccb2', 1), furniture, .05).name = 'Rug 280x210, custom wool-jute, fills the lounge';
+            }
             // book ledge behind the sofa: cream, oak top, open to the table, two lamps
-            rbox([.95, 3.85, 3.85, 4.15], 0, .72, oakF, .04).name = 'Book ledge 290x30'; rbox([.95, 3.85, 3.85, 4.15], .72, .75, lightOak, .04);
+            { const bl = rbox([.95, 3.85, 3.85, 4.15], 0, .72, oakF, .04); bl.name = 'Book ledge 290x30'; bl.userData.spec = { type: 'joinery', top: .75 }; } rbox([.95, 3.85, 3.85, 4.15], .72, .75, lightOak, .04);
             for (const x of [1.675, 2.40, 3.125]) box(x, .36, 4.0, .02, .7, .28, oakF);
             box(2.4, .39, 4.0, 2.86, .02, .28, oakF);
             for (const [x0, x1] of [[1.0, 1.66], [1.69, 2.385], [2.415, 3.11], [3.14, 3.80]]) for (const y of [.08, .38]) shelfBooks(x0, x1, 4.07, y, 18, -1);
@@ -2773,7 +2785,6 @@ export function buildHome(artwork, layout = 'original') {
             block([.95, 3.85, 3.85, 4.15], 'Book ledge');
             rbox([2.45, 1.80, 3.25, 2.60], 2.64, 2.7, paper, .1, upper).name = 'Flush ceiling light'; rbox([2.5, 1.85, 3.2, 2.55], 2.635, 2.642, glow, .08, upper);
             addLight(2.4, 2.2, 2.5, 6);
-            plant(.45, 3.65, .85);
 
             // ================= clearing (pass 2): one symmetric cream coffee wall, oak-lined arched niche in the middle, doors either side (cups | games)
             nicheW([5.51, 3.20, 6.06, 5.60], 3.95, 4.85, .45, .90, 1.95, 2.4, oakF, lightOak, 'Coffee wall 240x55');
@@ -2786,11 +2797,9 @@ export function buildHome(artwork, layout = 'original') {
             for (const [z, c] of [[4.0, white], [4.1, clay]]) cylinder(5.66, .985, z, .04, .09, c);
 
             // ================= hall: arched portal, coat store, shoe bench, wall lights, distributor panels
-            rbox([7.40, 7.85, 8.0, 9.9], 0, 2.4, oakF, .0).name = 'Hall store 205x60'; box(7.7, 2.55, 8.875, .6, .3, 2.05, plaster, upper);
-            for (const z of [8.37, 8.88, 9.39]) box(7.398, 1.2, z, .006, 2.34, .006, seam);
-            block([7.40, 7.85, 8.0, 9.9], 'Hall store');
-            rbox([6.72, 9.5, 7.38, 9.9], 0, .45, oakF, .1).name = 'Shoe bench 66x40'; block([6.72, 9.5, 7.38, 9.9], 'Shoe bench');
-            box(7.05, .465, 9.7, .66, .03, .4, lightOak, furniture, .01);
+            joinery([7.40, 7.85, 8.0, 9.9], 'W', 'Hall store 205, pale oak, floor to ceiling', { m: kFlute, leaf: .5125, h: 2.70, bulk: false });
+            { const sb = rbox([6.47, 9.5, 7.38, 9.9], .08, .42, kFlute, .01); sb.name = 'Shoe bench 91x40, pale oak, stub to store'; sb.userData.spec = { type: 'joinery', top: .45 }; rbox([6.52, 9.55, 7.38, 9.9], 0, .08, mat('#4b4036', .85), .004); block([6.47, 9.5, 7.38, 9.9], 'Shoe bench'); }
+            rbox([6.49, 9.52, 7.36, 9.88], .42, .48, linen, .04).name = 'Bench cushion, linen';
             // existing stub with the electrical panel (kept in place, as in the designer's PDF)
             box(6.438, 1.55, 9.58, .025, .55, .4, mat('#dcd8cf', .5), upper).name = 'Electrical panel (existing, stays)'; box(6.43, 1.55, 9.58, .006, .5, .35, seam, upper);
             rbox([5.90, 8.70, 6.30, 9.10], 2.64, 2.7, paper, .2, upper).name = 'Hall ceiling light'; rbox([5.93, 8.73, 6.27, 9.07], 2.635, 2.642, glow, .17, upper);
@@ -2851,22 +2860,25 @@ export function buildHome(artwork, layout = 'original') {
             cylinder(6.6, 2.15, 3.6, .14, .015, black, upper);
             block([6.18, 3.16, 7.25, 4.50], 'Shower');
             toilet(7.44, 4.8, -Math.PI / 2, 'WC (wall-hung)');
-            vanity(6.405, 5.0, .6, .45, Math.PI / 2);
+            vanity(6.405, 5.05, 1.06, .45, Math.PI / 2); // 106: from the shower glass to the wall, no dead strips
             { const m = mesh(new T.CircleGeometry(.25, 40), mat('#d8dcd5', .08, .9), upper); m.scale.set(1, 1.6, 1); m.rotation.y = Math.PI / 2; m.position.set(6.19, 1.45, 5.0); const ring = mesh(new T.RingGeometry(.25, .265, 40), glow, upper); ring.scale.set(1, 1.6, 1); ring.rotation.y = Math.PI / 2; ring.position.set(6.188, 1.45, 5.0); }
             box(7.865, 1.35, 3.43, .27, 2.7, .54, plaster); // shaft, access panel kept clear
 
             // ================= gallery (ap. 7): laundry tower, linen, wardrobe, store
-            fitted([8.25, 2.55, 8.90, 3.20], 'E', 'Washer + dryer tower');
-            fitted([8.25, 3.20, 8.90, 3.85], 'E', 'Linen + laundry');
-            fitted([8.25, 3.85, 8.85, 5.60], 'E', 'Wardrobe 175');
-            fitted([8.25, 7.45, 10.10, 8.0], 'N', 'Store 185x55');
+            joinery([8.25, 2.50, 8.90, 3.20], 'E', 'Washer + dryer tower, pale oak', { m: kFlute, leaf: .70 });
+            joinery([8.25, 3.20, 8.90, 3.85], 'E', 'Linen + laundry, pale oak', { m: kFlute, leaf: .65 });
+            joinery([8.25, 3.85, 8.90, 5.60], 'E', 'Wardrobe 175, pale oak, same depth as the laundry', { m: kFlute, leaf: .4375 });
+            joinery([8.25, 7.45, 10.10, 8.0], 'N', 'Store 185, pale oak', { m: kFlute, leaf: .4625 });
             pendant(9.5, 6.4, .22); art(10.09, 1.55, 4.4, .6, .8, -Math.PI / 2);
 
-            // ================= master bath: tub under the window (clear of the shaft), WC, floating vanity
+            // ================= master bath: tub under the window (clear of the shaft), WC, floating vanity. REFINED: tiled deck to the wall, vanity meets it, wainscot under the window
             bathTub(9.31, .425, 1.58, .75, 0, 'Bathtub 160x75');
+            { const d = rbox([8.25, .00, 8.52, .82], 0, .55, zellige, .01); d.name = 'Tub deck, zellige, wall to tub'; d.userData.spec = { type: 'joinery', top: .55 }; rbox([8.25, .00, 10.10, .05], 0, .55, zellige, .005); block([8.52, .00, 10.10, .05], 'Tub deck (back)');
+              cylinder(8.36, .62, .30, .035, .14, mat('#e6dccb', .4), furniture, .03); cylinder(8.42, .60, .52, .03, .10, sage, furniture, .03); block([8.25, .00, 8.52, .82], 'Tub deck'); }
             toilet(8.56, 1.35, Math.PI / 2, 'WC');
-            vanity(9.85, 1.45, .9, .5, -Math.PI / 2);
-            box(9.17, 1.05, .02, 1.6, 2.0, .015, zellige);
+            vanity(9.85, 1.36, 1.08, .5, -Math.PI / 2);
+            box(9.17, .60, .02, 1.6, 1.20, .015, zellige).name = 'Zellige wainscot 120, stops under the window'; rbox([8.25, .00, 10.10, .15], 1.20, 1.23, kStone, .01).name = 'Stone shelf 15 deep capping the wainscot';
+            { const rail = box(9.50, 1.10, .17, .5, .02, .02, brass, upper); rail.name = 'Towel rail over the tub'; box(9.50, .98, .20, .45, .24, .03, linen, upper, .01).name = 'Towel'; }
 
             // ================= his office: the developer's north room (14 m², NE balcony), existing wall kept
             // desk 160x100 on the east wall, balcony light from his left; clear of both balcony-door swings
@@ -2882,23 +2894,22 @@ export function buildHome(artwork, layout = 'original') {
             box(12.2, .012, 1.6, 1.9, .015, 1.6, jute, furniture, .05);
             oliveTree(10.6, .4, 1.6); pendant(12.4, 1.6, .24); art(13.0, 1.55, 3.585, .8, .6, Math.PI);
 
-            // ================= bedroom: the developer's south room (16.8 m²), bed head on the existing wall, wardrobe wall south
-            bed(12.3, 4.88, 1.8, 2.0, 0);
-            bedside(11.07, 4.1); bedside(13.53, 4.1);
-            sconce(10.95, 1.7, 3.77, 'S'); sconce(13.65, 1.7, 3.77, 'S');
-            // wardrobe wall split round a TV niche on the bed's axis (X 12.30): 140 + 100 of wardrobe, 130 niche with a 55" art TV
-            fitted([10.25, 7.4, 11.65, 8.0], 'N', 'Wardrobe 140x60');
-            fitted([12.95, 7.4, 13.95, 8.0], 'N', 'Wardrobe 100x60');
-            { const olive = mat('#6f7a5c', .92);
-              box(12.3, 1.2, 7.985, 1.3, 2.4, .02, olive, furniture).name = 'Niche wall, olive paint';
-              box(12.3, 2.55, 7.7, 1.3, .3, .6, oakF, upper);
-              rbox([11.72, 7.66, 12.88, 7.98], .28, .52, oakF, .03).name = 'Floating console 116x32'; box(12.3, .4, 7.655, .006, .2, .006, seam);
-              box(12.3, 1.25, 7.958, 1.24, .71, .03, lightOak, furniture, .006).name = 'Art TV 55" (Frame-style)';
-              box(12.3, 1.25, 7.94, 1.19, .66, .004, mat('#e3d8c2', .9), furniture);
-              for (const [x, w, h, c] of [[12.1, .36, .26, mat('#8f9b7a', .9)], [12.5, .28, .34, mat('#c9a88a', .9)]]) box(x, 1.24, 7.936, w, h, .003, c, furniture);
-              block([11.72, 7.66, 12.88, 7.98], 'TV console'); }
-            rbox([11.6, 6.05, 13.0, 6.4], 0, .45, linen, .08).name = 'Bench at the bed foot'; block([11.6, 6.05, 13.0, 6.4], 'Bed bench');
-            wovenRug(12.3, 5.4, 2.8, 2.6); pendant(12.3, 5.9, .26); plant(13.85, 7.0, .8);
+            // ================= bedroom: the developer's south room (16.8 m²), bed head on the existing wall. REFINED (as F): an oak headboard wall
+            // wall to wall on the N side (ledge at 1.30 datum, above the bed's upholstered headboard), floating oak nightstands built into it;
+            // S wall one pale-oak run wall to wall with the 55" art TV in an oak-lined niche on the bed's axis (base at the 0.55 datum).
+            { const J = (o, top)=>{ o.userData.spec = { type: 'joinery', top }; return o; };
+              J(rbox([10.25, 3.75, 14.20, 3.81], 0, 1.30, lightOak, .004), 1.30).name = 'Headboard wall, oak, wall to wall';
+              rbox([10.25, 3.72, 14.20, 3.86], 1.28, 1.32, lightOak, .006).name = 'Headboard ledge 1.30 (datum)'; block([11.31, 3.75, 13.29, 3.88], 'Headboard wall');
+              for (const [x0, x1] of [[10.83, 11.31], [13.29, 13.77]]) { J(rbox([x0, 3.81, x1, 4.25], .38, .55, lightOak, .01), .55).name = 'Floating nightstand 48, oak, one drawer'; box((x0 + x1) / 2, .465, 4.252, x1 - x0 - .06, .004, .004, seam, furniture); block([x0, 3.81, x1, 4.25], 'Nightstand'); cylinder((x0 + x1) / 2, .60, 4.0, .04, .1, clay, furniture, .04); }
+            }
+            bed(12.3, 4.94, 1.8, 2.0, 0);
+            sconce(10.95, 1.7, 3.83, 'S'); sconce(13.65, 1.7, 3.83, 'S');
+            joinery([10.25, 7.40, 14.20, 8.0], 'N', 'Wardrobe wall 395, pale oak, wall to wall, TV niche on the bed axis', { m: kFlute, leaf: .47, h: 2.70, bulk: false, niche: [11.65, 12.95], nicheShelf: .55, nicheTop: 2.05 });
+            box(12.3, 1.30, 7.958, 1.24, .71, .03, lightOak, furniture, .006).name = 'Art TV 55" (Frame-style)';
+            box(12.3, 1.30, 7.94, 1.19, .66, .004, mat('#e3d8c2', .9), furniture);
+            for (const [x, w, h, c] of [[12.1, .36, .26, mat('#8f9b7a', .9)], [12.5, .28, .34, mat('#c9a88a', .9)]]) box(x, 1.29, 7.936, w, h, .003, c, furniture);
+            rbox([11.6, 5.95, 13.0, 6.30], 0, .45, linen, .08).name = 'Bench at the bed foot (touches the frame)'; block([11.6, 5.95, 13.0, 6.30], 'Bed bench');
+            wovenRug(12.3, 5.4, 2.8, 2.6); pendant(12.3, 5.9, .26);
 
             // ================= balconies as outdoor rooms
             balconyFurniture();
@@ -3023,14 +3034,19 @@ export function buildHome(artwork, layout = 'original') {
                     fitted([3.50, 8.67, 4.10, 9.30], 'W', 'Oven column (oven 60 + compact 45)', 2.4, kWhite);
                     box(3.494, 1.25, 9.28, .012, 2.3, .04, kWhite).name = 'Oven column filler';
                     // island 190: top 99 deep to Z 8.30, base 52
-                    rbox([.72, 7.78, 2.62, 8.30], .10, .88, kWhite, 0).name = 'Island 190, cream';
-                    rbox([.75, 7.80, 2.59, 8.28], 0, .10, black, 0);
-                    rbox([.72, 7.33, 2.62, 8.30], .88, .92, kStone, .01).name = 'Island top, light stone';
+                    // REFINED (same size, position, overhang and stools as the designers drew): reeded light oak on the base's three
+                    // exposed sides, 8 cm recessed warm plinth, 2 cm stone top with R 3 cm corners
+                    rbox([.72, 7.78, 2.62, 8.30], .08, .90, kOak, .02).name = 'Island 190, reeded light oak';
+                    rbox([.78, 7.84, 2.56, 8.24], 0, .08, mat('#4b4036', .85), .015);
+                    rbox([.71, 7.32, 2.63, 8.31], .90, .92, kStone, .03).name = 'Island top, light stone 2 cm (45 cm overhang for the stools)';
+                    for (let z = 7.80; z <= 8.28; z += .025) for (const x of [.715, 2.625]) cylinder(x, .49, z, .0125, .80, kFlute);
+                    for (let x = .745; x <= 2.60; x += .025) cylinder(x, .49, 7.775, .0125, .80, kFlute);
+                    ISLAND = { N: 7.78, S: 8.30, x0: .735, x1: 2.605, step: .025, y0: .11, y1: .89 };
                     block([.72, 7.33, 2.62, 8.30], 'Island');
                     for (const x of [1.05, 1.65, 2.26]) { cylinder(x, .63, 7.32, .225, .04, lightOak, furniture); cylinder(x, .32, 7.32, .025, .6, black); cylinder(x, .015, 7.32, .17, .03, black); const ring = mesh(new T.TorusGeometry(.15, .008, 6, 28), black); ring.rotation.x = -Math.PI / 2; ring.position.set(x, .25, 7.32); obstacle(x, 7.32, .45, .45, 'Stool', true); }
-                    for (const x of [1.04, 1.67, 2.30]) globe(x, 7.815, 1.70);
+                    for (const x of [1.04, 1.67, 2.30]) { cylinder(x, 2.21, 7.815, .004, .98, black, upper); sphere(x, 1.71, 7.815, .11, mat('#f4efe6', .5), upper, 1, .9, 1).name = 'Opal pendant 22'; sphere(x, 1.70, 7.815, .04, glow, upper); }
                     addLight(1.67, 1.9, 7.815, 4);
-                    cylinder(1.67, .96, 7.85, .16, .08, clay, furniture, .1).name = 'Fruit bowl';
+                    rbox([1.90, 7.90, 2.35, 8.20], .92, .945, lightOak, .02).name = 'Oak board'; cylinder(1.20, 1.005, 8.05, .045, .17, mat('#d9d0c0', .7), furniture, .035).name = 'Stoneware vase';
                     // F2 units (h4 with the i10 edits)
                     const OC = [3.5, 8.67, 4.1, 9.26];
                     kitchen = [
@@ -3053,8 +3069,8 @@ export function buildHome(artwork, layout = 'original') {
                         { id: 'oven-2', rect: OC, face: W, y0: 1.40, y1: 1.85, kind: 'appliance', m: 'black', glow: true },
                         { id: 'oven-top', rect: OC, face: W, y0: 1.85, y1: T1, kind: 'door', hinge: 'T', m: 'cream', shelves: [2.1], seed: 3 },
                         ...[[.72, 1.67, 'f2-island-1', 2, 'veg'], [1.67, 2.62, 'f2-island-2', 4, 1]].flatMap(([a, b, id, sT, sB])=>[
-                            { id: id + '-top', rect: [a, 7.78, b, 8.30], face: S, y0: .61, y1: B1, kind: 'drawer', m: 'cream', out: .30, fill: 4, seed: sT },
-                            { id: id + '-low', rect: [a, 7.78, b, 8.30], face: S, y0: B0, y1: .60, kind: 'drawer', m: 'cream', out: .45, fill: sB === 'veg' ? 'veg' : 4, seed: +sB || 0 }]),
+                            { id: id + '-top', rect: [a, 7.78, b, 8.30], face: S, y0: .61, y1: .89, kind: 'drawer', m: 'lightOak', flute: true, out: .30, fill: 4, seed: sT },
+                            { id: id + '-low', rect: [a, 7.78, b, 8.30], face: S, y0: .11, y1: .60, kind: 'drawer', m: 'lightOak', flute: true, out: .45, fill: sB === 'veg' ? 'veg' : 4, seed: +sB || 0 }]),
                         ...coffeeWall,
                     ];
                 }
@@ -3173,7 +3189,7 @@ export function buildHome(artwork, layout = 'original') {
                   rbox([10.38, .43, 12.48, 2.27], 0, .30, lightOak, .03).name = 'Bed frame 190x210, light oak'; rbox([10.40, .45, 12.46, 2.25], .30, .52, linen, .06).name = 'Mattress 180x200';
                   box(11.70, .55, 1.35, 1.48, .08, 1.80, mat('#d2c9b4'), furniture, .04);
                   for (const z of [.90, 1.80]) box(10.62, .62, z, .38, .18, .74, linen, furniture, .08);
-                  box(12.10, .575, 1.35, .42, .03, 1.86, sageDeep, furniture, .01).name = 'Throw';
+                  box(12.10, .59, 1.35, .42, .03, 1.86, sageDeep, furniture, .01).name = 'Throw (sits 1.5 cm above the duvet top: no z-fighting)';
                   block([10.38, .43, 12.48, 2.27], 'Bed');
                   for (const z of [.22, 2.48]) { cylinder(10.60, .60, z, .04, .1, clay, furniture, .04); box(10.325, .98, z, .03, .10, .10, brass, upper); sphere(10.36, .96, z, .03, glow, upper); addLight(10.45, .95, z, 1.5); }
                   J(rbox([13.78, .00, 14.20, 2.45], .08, .90, lightOak, .006), .90).name = 'Built-in dresser 245x42, oak, wall to balcony door (6 drawers)'; rbox([13.83, .00, 14.20, 2.45], 0, .08, mat('#4b4036', .85), .004);

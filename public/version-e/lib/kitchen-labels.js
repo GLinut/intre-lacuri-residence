@@ -1,9 +1,9 @@
-// Kitchen labels: what is inside each door / drawer.
+// Kitchen labels for layouts D/E (luxD, luxE) and F (luxF1, luxF2): what is inside each door / drawer.
 // EDIT HERE. One entry per clickable item. `id` must match an id in the unit list in luxFurniture
-// (lib/build-home.js); several fronts that share an id open together
+// (tools/lux.js, spliced into lib/build-home.js); several fronts that share an id open together
 // (a pair of doors) and show one label. `label` = first line, `sub` = optional smaller second line.
 // An id with no entry here still opens, it just shows no label.
-// "liber" = space left free for later.
+// Text from brief/lux/STORAGE.md (section c), units per DESIGN.md (g). "liber" = space left free for later.
 export const KITCHEN_LABELS = [
     { id: 'trundle', label: 'Pat de oaspeți: a doua saltea', sub: 'se trage de sub daybed · pat dublu' },
     { id: 'laundry', label: 'Mașina de spălat + uscătorul', sub: 'coloană: uscătorul deasupra · detergenți sus' },
@@ -47,4 +47,67 @@ export const KITCHEN_LABELS = [
     { id: 'cups', label: 'Căni, ceșcuțe espresso', sub: 'jos: cafea boabe · sus liber' },
     { id: 'coffee-grounds', label: 'Cutie zaț, tamper, perie' },
     { id: 'coffee-low', label: 'Ceai, zahăr, tablete curățare' },
+    // ---------- version F (DESIGN.md h). `v` scopes an entry: 'F' = F1 and F2, 'F1' / 'F2' = that variant only (it wins over 'F').
+    // Layouts C, D and E use only the entries without `v`.
+    // F, both variants: shared ids, hall, ap. 7 laundry, his cabinet
+    { v: 'F', id: 'dw', label: 'Mașina de spălat vase' },
+    { v: 'F', id: 'sink', label: 'Sortare gunoi · detergenți' },
+    { v: 'F', id: 'fridge', label: 'Frigider (~300 L)' },
+    { v: 'F', id: 'fridge-top', label: 'Sus: platouri, vase rare' },
+    { v: 'F', id: 'hall-140', label: 'Hol: paltoane, geci' },
+    { v: 'F', id: 'hall-127', label: 'Hol: pantofi, genți' },
+    { v: 'F', id: 'hall-pass', label: 'Hol: aspirator, mop, umbrele' },
+    { v: 'F', id: 'hall-dist', label: 'Hol: distribuitorul de încălzire', sub: 'ușa e accesul · sus: becuri, baterii, scule' },
+    { v: 'F', id: 'hall-bench', label: 'Bancă hol: papuci, încălțăminte de zi', sub: 'stai jos, te descalți' },
+    { v: 'F', id: 'depo', label: 'DEPO: aspirator, curățenie', sub: 'masa de călcat' },
+    { v: 'F', id: 'laundry', label: 'Mașina de spălat + uscătorul', sub: 'coloană; scurgerea la coloana băii' },
+    { v: 'F', id: 'corridor-1', label: 'Lenjerii, prosoape' },
+    { v: 'F', id: 'corridor-2', label: 'Bagaje, haine de sezon' },
+    { v: 'F', id: 'his-cabinet', label: 'Dosare, echipament de sală' },
+    // F1: our kitchen (h3)
+    { v: 'F1', id: 'oil', label: 'Uleiuri, oțet, condimente' },
+    { v: 'F1', id: 'hob-towels', label: 'Prosoape, mănuși de cuptor' },
+    { v: 'F1', id: 'oven-trays', label: 'Tăvi de copt' },
+    { v: 'F1', id: 'oven', label: 'Cuptor 60 cu abur' },
+    { v: 'F1', id: 'hob-boards', label: 'Tocătoare, tăvi pe muchie' },
+    { v: 'F1', id: 'ledge', label: 'Sare, piper, linguri de lemn' },
+    { v: 'F1', id: 'freezer', label: 'Congelator (~210 L)' },
+    { v: 'F1', id: 'freezer-top', label: 'Sus: cutii, rezerve' },
+    { v: 'F1', id: 'island-1-top', label: 'Pâine (capacul e tocător)' },
+    { v: 'F1', id: 'island-1-low', label: 'Cartofi, ceapă, usturoi (aerisit)' },
+    { v: 'F1', id: 'island-2-top', label: 'Tacâmuri, cuțite' },
+    { v: 'F1', id: 'island-2-low', label: 'Farfurii, boluri' },
+    { v: 'F1', id: 'island-n1', label: 'Fețe de masă, șervete' },
+    { v: 'F1', id: 'island-n2', label: 'Platouri de servit' },
+    // F2: the designers' kitchen (h4)
+    { v: 'F2', id: 'jolly', label: 'Jolly: sticle, uleiuri' },
+    { v: 'F2', id: 'hob-top', label: 'Ustensile, condimente' },
+    { v: 'F2', id: 'hob-pans', label: 'Tigăi' },
+    { v: 'F2', id: 'hob-pots', label: 'Oale' },
+    { v: 'F2', id: 'store-top', label: 'Folie, pungi, caserole' },
+    { v: 'F2', id: 'store-mid', label: 'Cafea, ceai' },
+    { v: 'F2', id: 'store-low', label: 'Boluri, tocătoare' },
+    { v: 'F2', id: 'corner', label: 'Colț: oale mari, robot (LeMans)' },
+    { v: 'F2', id: 'wall-1', label: 'Raft îngust: condimente' },
+    { v: 'F2', id: 'wall-2', label: 'Pahare' },
+    { v: 'F2', id: 'wall-3', label: 'Farfurii, căni (deasupra chiuvetei)' },
+    { v: 'F2', id: 'wall-4', label: 'Cafea, conserve' },
+    { v: 'F2', id: 'wall-5', label: 'Vase rar folosite' },
+    { v: 'F2', id: 'f2-pullout', label: 'Raft tras: paste, orez, conserve' },
+    { v: 'F2', id: 'oven-drawer', label: 'Tăvi, vase de copt' },
+    { v: 'F2', id: 'oven', label: 'Cuptor 60' },
+    { v: 'F2', id: 'oven-2', label: 'Cuptor compact / microunde 45' },
+    { v: 'F2', id: 'oven-top', label: 'Sus: platouri rare' },
+    { v: 'F2', id: 'f2-island-1-top', label: 'Pâine' },
+    { v: 'F2', id: 'f2-island-1-low', label: 'Cartofi, ceapă, usturoi (aerisit)' },
+    { v: 'F2', id: 'f2-island-2-top', label: 'Tacâmuri, cuțite' },
+    { v: 'F2', id: 'f2-island-2-low', label: 'Farfurii, boluri' },
+    // F refinement (DESIGN.md i10)
+    { v: 'F1', id: 'dry-top', label: 'Condimente, ceaiuri' },
+    { v: 'F1', id: 'dry-mid', label: 'Borcane: paste, orez, cereale' },
+    { v: 'F1', id: 'dry-low', label: 'Saci: făină, zahăr, rezerve' },
+    { v: 'F', id: 'jars-w', label: 'Borcane: leguminoase, nuci, semințe' },
+    { v: 'F', id: 'jars-e', label: 'Borcane: făină, zahăr, mic dejun' },
+    { v: 'F', id: 'coffee-cups', label: 'Căni, cești, linguri' },
+    { v: 'F', id: 'coffee-bulk', label: 'Cafea boabe, filtre · sertar de zaț' },
 ];
