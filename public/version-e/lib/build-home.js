@@ -3033,7 +3033,8 @@ export function buildHome(artwork, layout = 'original') {
                     sink(1.86, .92, 9.60, .7, .44, Math.PI);
                     rectObstacle(run.x, run.z, run.w, run.d, 0, 'Kitchen run');
                     addLight(1.7, 2.2, 9.35, 5);
-                    fitted([3.38, 7.72, 4.10, 8.67], 'W', 'Fridge column 72x95', 2.4, kWhite);
+                    fitted([3.38, 7.72, 4.10, 8.67], 'W', 'Side-by-side fridge-freezer 95x72 (designers: side by side), panelled', 2.4, kWhite);
+                    fitted([3.38, 7.17, 3.85, 7.72], 'W', 'Pull-out larder 55 (raft tras), in the corner by the coffee wall', 2.4, kWhite);
                     fitted([3.50, 8.67, 4.10, 9.30], 'W', 'Oven column (one oven 60, as drawn)', 2.4, kWhite);
                     box(3.494, 1.25, 9.28, .012, 2.3, .04, kWhite).name = 'Oven column filler';
                     // island 190: top 99 deep to Z 8.30, base 52
@@ -3065,9 +3066,10 @@ export function buildHome(artwork, layout = 'original') {
                             { id, rect: [a, 9.58, b, 9.9], face: N, y0: 1.45, y1: 2.40, kind: 'door', hinge: 'T', m: 'cream', shelves: [1.75, 2.08], seed: i })),
                         { id: 'wall-5', rect: [2.86, 9.58, 3.46, 9.9], face: N, y0: 1.45, y1: 2.40, kind: 'door', hinge: 'R', m: 'cream', shelves: [1.75, 2.08], seed: 4 },
                         { id: 'wall-6', rect: [3.50, 9.30, 4.10, 9.90], face: W, y0: 1.45, y1: 2.40, kind: 'door', hinge: 'R', m: 'cream', shelves: [1.75, 2.08], seed: 5 },
-                        { id: 'f2-pullout', rect: [3.38, 7.72, 4.1, 8.07], face: W, y0: .03, y1: T1, kind: 'pullout', m: 'cream', out: .50, fill: 'larder', shelves: [.25, .65, 1.05, 1.45, 1.85] },
-                        { id: 'fridge', rect: [3.38, 8.07, 4.1, 8.67], face: W, y0: .10, y1: 1.88, kind: 'door', hinge: 'R', m: 'cream', handle: 'v', fill: 'fridge', shelves: [.45, .8, 1.15, 1.5] },
-                        { id: 'fridge-top', rect: [3.38, 8.07, 4.1, 8.67], face: W, y0: 1.88, y1: T1, kind: 'door', hinge: 'T', m: 'cream', shelves: [2.1] },
+                        { id: 'f2-pullout', rect: [3.38, 7.17, 3.85, 7.72], face: W, y0: .03, y1: T1, kind: 'pullout', m: 'cream', out: .42, fill: 'larder', shelves: [.25, .65, 1.05, 1.45, 1.85] },
+                        { id: 'freezer', rect: [3.38, 7.72, 4.1, 8.12], face: W, y0: .10, y1: 1.80, kind: 'door', hinge: 'L', m: 'cream', handle: 'v', fill: 'fridge', shelves: [.35, .6, .85, 1.1, 1.35, 1.6] },
+                        { id: 'fridge', rect: [3.38, 8.12, 4.1, 8.67], face: W, y0: .10, y1: 1.80, kind: 'door', hinge: 'R', m: 'cream', handle: 'v', fill: 'fridge', shelves: [.45, .8, 1.15, 1.5] },
+                        { id: 'fridge-top', rect: [3.38, 7.72, 4.1, 8.67], face: W, y0: 1.82, y1: T1, kind: 'door', hinge: 'T', m: 'cream', shelves: [2.1] },
                         { id: 'oven-drawer', rect: OC, face: W, y0: .10, y1: .80, kind: 'drawer', m: 'cream', out: .45, fill: 4, seed: 2 },
                         { id: 'oven', rect: OC, face: W, y0: .80, y1: 1.40, kind: 'appliance', m: 'black', glow: true },
                         { id: 'oven-top', rect: OC, face: W, y0: 1.42, y1: T1, kind: 'door', hinge: 'R', m: 'cream', shelves: [1.75, 2.1], seed: 3 },
