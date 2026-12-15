@@ -2566,13 +2566,13 @@ export function buildHome(artwork, layout = 'original') {
             if (versionF) { luxF(versionF === 'F2'); return; } // version F: its own walls and rooms (function at the end)
 
             // ================= walls (interior, rev. 2)
-            for (const r of [[3.85, 1.0, 3.98, 3.04], [3.98, 3.04, 4.60, 3.16], [5.45, 3.04, 6.06, 3.16], [6.06, 3.04, 8.0, 3.16], [6.06, 3.16, 6.18, 5.70],
-                [6.06, 5.60, 6.90, 5.70], [7.65, 5.60, 8.0, 5.70], [6.45, 5.70, 6.70, 6.80], [8.0, 5.575, 8.25, 5.72], [8.0, 6.62, 8.25, 7.75], [6.85, 9.90, 7.75, 10.12],
+            for (const r of [[3.85, 1.0, 3.98, 3.04], [3.98, 3.04, 4.60, 3.16], [5.45, 3.04, 6.06, 3.16], [6.06, 3.04, 8.0, 3.16], [6.06, 3.16, 6.18, 3.94], [6.06, 4.71, 6.18, 5.70],
+                [6.06, 5.60, 8.0, 5.70], [6.45, 5.70, 6.70, 6.80], [8.0, 5.575, 8.25, 5.72], [8.0, 6.62, 8.25, 7.75], [6.85, 9.90, 7.75, 10.12],
                 [8.25, 2.40, 9.20, 2.50], [9.95, 2.40, 10.25, 2.50], [10.10, 0.0, 10.25, 2.70], [10.10, 3.50, 10.25, 3.75], [10.10, 3.60, 14.20, 3.75],
                 [10.10, 3.75, 10.25, 5.15], [10.10, 5.95, 10.25, 8.0], ...(noPantry ? [] : [[3.40, 9.20, 3.50, 9.90]]), ...(noPantry ? [] : [[5.0, 8.18, 5.10, 9.90]]), [6.45, 9.27, 6.70, 9.90],
                 [7.75, 3.70, 8.0, 5.60], [0.0, 1.0, 0.25, 1.45], [0.0, 7.5, 0.25, 8.0], [13.95, 7.6, 14.2, 8.0], [4.13, 7.75, 5.0, 8.18], [4.0, 7.75, 4.13, 8.18]])wallPiece(r);
             // lintels over plain doors (leaves left off so the walk stays free)
-            for (const [ax, p, a, b, t] of [['x', 3.10, 4.60, 5.45, .12], ['x', 5.65, 6.90, 7.65, .10], ['z', 10.175, 2.70, 3.50, .15], ['x', 2.45, 9.20, 9.95, .10], ...(noPantry ? [] : [['z', 3.45, 8.60, 9.20, .10]])]){
+            for (const [ax, p, a, b, t] of [['x', 3.10, 4.60, 5.45, .12], ['z', 6.12, 3.94, 4.71, .12], ['z', 10.175, 2.70, 3.50, .15], ['x', 2.45, 9.20, 9.95, .10], ...(noPantry ? [] : [['z', 3.45, 8.60, 9.20, .10]])]){
                 const mid = (a + b) / 2, w = b - a;
                 box(ax === 'x' ? mid : p, 2.55, ax === 'x' ? p : mid, ax === 'x' ? w : t, .3, ax === 'x' ? t : w, plaster, upper);
             }
@@ -2597,7 +2597,9 @@ export function buildHome(artwork, layout = 'original') {
                 sink(2.25, .92, run.z, .7, .44, Math.PI);
                 rectObstacle(run.x, run.z, run.w, run.d, 0, 'Cooking wall');
                 // the block [4.00-5.10, 7.40-9.90]: dresser N, ovens + larder W, shoes + brooms E (hall)
-                fitted([4.0, 7.40, 5.10, 7.75], 'N', 'Dresser (glasses, table linen), to the ceiling', 2.70);
+                joinery([4.0, 7.30, 5.10, 7.75], 'N', 'Coffee dresser 110x45: drawers, open coffee niche, glasses above', { m: kWhite, h: 2.70, bulk: false, niche: [4.0, 5.10], nicheShelf: .90, nicheTop: 1.50, pulls: false });
+                box(4.30, 1.10, 7.55, .38, .38, .34, mat('#c9c6bf', .25, .8), furniture, .03).name = 'Espresso machine'; cylinder(4.78, 1.08, 7.55, .07, .34, black); cylinder(4.78, 1.30, 7.55, .06, .12, glass, furniture, .08).name = 'Grinder';
+                for (const [x, c] of [[4.56, white], [4.64, clay]]) cylinder(x, .945, 7.42, .04, .09, c);
                 fitted([4.0, 8.20, 4.60, 8.80], 'W', 'Fridge 300 L (integrated), to the ceiling', 2.70);
                 fitted([4.0, 8.80, 4.60, 9.20], 'W', 'Larder pull-out 40, to the ceiling', 2.70);
                 fitted([3.4, 9.20, 4.0, 9.90], 'N', 'Freezer 210 L (integrated), closes the run, to the ceiling', 2.70);
@@ -2617,11 +2619,6 @@ export function buildHome(artwork, layout = 'original') {
                 addLight(2.05, 1.6, 7.675, 4);
                 rbox([2.30, 7.45, 2.75, 7.75], .92, .945, lightOak, .02).name = 'Oak board'; cylinder(1.60, 1.005, 7.60, .045, .17, mat('#d9d0c0', .7), furniture, .035).name = 'Stoneware vase';
                 for (let k = 0; k < 3; k++) { const st = cylinder(1.60 + (k - 1) * .02, 1.18, 7.60, .003, .2, mat('#6b7a55'), furniture); st.rotation.z = (k - 1) * .3; }
-                // the coffee wall's south cupboard is an open bookshelf now (books first; the 10-20 board games live in the dresser)
-                { const x = 5.505; box(x - .002, 1.2, 5.225, .008, 2.34, .74, lightOak, furniture).name = 'Open bookshelf (oak-lined)';
-                  for (const y of [.03, .45, .9, 1.35, 1.8, 2.25]) box(x - .03, y, 5.225, .06, .025, .74, lightOak, furniture);
-                  const pal = [sage, clay, cream, mat('#a1866b'), black, mat('#c9b48e'), linen];
-                  for (const [k, y] of [[0, .45], [1, .9], [2, 1.35], [3, 1.8], [4, .03]]) { let z = 4.88; for (let i = 0; z < 5.57 - (k === 2 ? .2 : 0); i++) { const t = .025 + ((i * 7 + k) % 4) * .006, h = .2 + ((i * 5 + k) % 3) * .03; box(x - .04, y + .0125 + h / 2, z + t / 2, .1, h, t, pal[(i * 3 + k) % pal.length], furniture); z += t + .003; } } }
                 // washer (below) and dryer (above) inside the gallery's laundry column, seen when its doors open
                 for (const [y, n] of [[.46, 'Washing machine'], [1.34, 'Dryer']]) { box(8.902, y, 2.875, .006, .82, .58, white, furniture).name = n; const d = mesh(new T.CircleGeometry(.16, 32), glass); d.rotation.y = Math.PI / 2; d.position.set(8.907, y + .03, 2.875); const ring = mesh(new T.RingGeometry(.16, .19, 32), mat('#c9c9c4', .3, .5)); ring.rotation.y = Math.PI / 2; ring.position.set(8.906, y + .03, 2.875); }
                 // ---------- click-to-open kitchen units. Runtime (hover, click, animation, labels): lib/kitchen-units.js. Label text: lib/kitchen-labels.js.
@@ -2659,12 +2656,10 @@ export function buildHome(artwork, layout = 'original') {
                         { id: 'fridge-top', rect: [4.0, 8.2, 4.6, 8.8], face: W, y0: 1.88, y1: T1, kind: 'door', hinge: 'T', shelves: [2.1] },
                         { id: 'larder', rect: [4.0, 8.8, 4.6, 9.2], face: W, y0: .03, y1: T1, kind: 'pullout', out: .50, fill: 'pantry', shelves: [.25, .65, 1.05, 1.45, 1.85] },
                         { id: 'broom', rect: [4.0, 9.2, 5.10, 9.9], face: E, y0: .03, y1: 2.69, m: 'kFlute', kind: 'door', hinge: 'L', shelves: [1.95], seed: 2 },
-                        { id: 'dresser-up', rect: [4.0, 7.40, 4.55, 7.75], face: N, y0: 1.21, y1: 2.69, kind: 'door', hinge: 'R', shelves: [1.4, 1.8, 2.15], seed: 1 },
-                        { id: 'dresser-up', rect: [4.55, 7.40, 5.10, 7.75], face: N, y0: 1.21, y1: 2.69, kind: 'door', hinge: 'L', shelves: [1.4, 1.8, 2.15], seed: 4 },
-                        { id: 'dresser-books', rect: [4.0, 7.40, 4.55, 7.75], face: N, y0: .86, y1: 1.19, kind: 'door', hinge: 'R', shelves: [.88], seed: 2 },
-                        { id: 'dresser-books', rect: [4.55, 7.40, 5.10, 7.75], face: N, y0: .86, y1: 1.19, kind: 'door', hinge: 'L', shelves: [.88], seed: 6 },
-                        { id: 'dresser-linen', rect: [4.0, 7.40, 5.10, 7.75], face: N, y0: .45, y1: .85, kind: 'drawer', out: .28, fill: 6, seed: 3 },
-                        { id: 'dresser-wine', rect: [4.0, 7.40, 5.10, 7.75], face: N, y0: .10, y1: .44, kind: 'drawer', out: .28, fill: 6, seed: 4 },
+                        { id: 'dresser-up', rect: [4.0, 7.30, 4.55, 7.75], face: N, y0: 1.52, y1: 2.69, kind: 'door', hinge: 'R', shelves: [1.4, 1.8, 2.15], seed: 1 },
+                        { id: 'dresser-up', rect: [4.55, 7.30, 5.10, 7.75], face: N, y0: 1.52, y1: 2.69, kind: 'door', hinge: 'L', shelves: [1.4, 1.8, 2.15], seed: 4 },
+                        { id: 'dresser-linen', rect: [4.0, 7.30, 5.10, 7.75], face: N, y0: .47, y1: .86, kind: 'drawer', out: .28, fill: 6, seed: 3 },
+                        { id: 'dresser-wine', rect: [4.0, 7.30, 5.10, 7.75], face: N, y0: .09, y1: .46, kind: 'drawer', out: .28, fill: 6, seed: 4 },
                         // hall side of the block (faces east, X 5.10)
                         { id: 'shoes', rect: [4.60, 8.2, 5.10, 8.7], face: E, y0: .03, y1: 2.69, m: 'kFlute', kind: 'door', hinge: 'R', shelves: [.3, .62, .94, 1.26, 1.58], seed: 3 },
                         { id: 'shoes', rect: [4.60, 8.7, 5.10, 9.2], face: E, y0: .03, y1: 2.69, m: 'kFlute', kind: 'door', hinge: 'L', shelves: [.3, .62, .94, 1.26, 1.58], seed: 0 },
@@ -2674,12 +2669,6 @@ export function buildHome(artwork, layout = 'original') {
                             { id: id + '-low', rect: [a, ISLAND.N, b, ISLAND.S], face: S, y0: ISLAND.y0, y1: .60, kind: 'drawer', m: 'lightOak', flute: true, out: .45, fill: sB === 'veg' ? 'veg' : 4, seed: +sB || 0 }]),
                         // island, table side (faces north): four doors, 2 shelves each
                         ...[[.975, 1.5125, 'R'], [1.5125, 2.05, 'L'], [2.05, 2.5875, 'R'], [2.5875, 3.125, 'L']].map(([a, b, hg], i)=>({ id: i < 2 ? 'island-n1' : 'island-n2', rect: [a, ISLAND.N, b, ISLAND.S], face: N, y0: ISLAND.y0, y1: ISLAND.y1, kind: 'door', hinge: hg, m: 'lightOak', flute: true, shelves: [.3, .55], seed: 2 + i })),
-                        // coffee wall [5.51, 3.20, 6.06, 5.60], faces west: cups | niche with two drawers under it | games
-                        { id: 'cups', rect: [5.51, 3.20, 6.06, 3.575], face: W, y0: .03, y1: 2.37, kind: 'door', hinge: 'L', shelves: [.45, .9, 1.35, 1.8], seed: 1 },
-                        { id: 'cups', rect: [5.51, 3.575, 6.06, 3.95], face: W, y0: .03, y1: 2.37, kind: 'door', hinge: 'R', shelves: [.45, .9, 1.35, 1.8], seed: 3 },
-                        { id: 'coffee-grounds', rect: [5.51, 3.95, 6.06, 4.85], face: W, y0: .52, y1: .88, kind: 'drawer', out: .35, fill: 3, seed: 4 },
-                        { id: 'coffee-low', rect: [5.51, 3.95, 6.06, 4.85], face: W, y0: .06, y1: .50, kind: 'drawer', out: .40, fill: 5, seed: 1 },
-                        { id: 'coffee', rect: [5.56, 3.98, 5.98, 4.72], face: W, y0: .94, y1: 1.50, kind: 'appliance', ghost: true },
                         // ap. 7 gallery (faces east, X 8.90): washer + dryer stacked behind doors, linen cupboard next to it
                         ...(readingChair ? [{ id: 'trundle', rect: [7.10, .25, 7.95, 2.15], face: W, y0: .03, y1: .19, kind: 'drawer', out: .85, fill: 0, seed: 0 }] : []),
                         { id: 'laundry', rect: [8.25, 2.55, 8.90, 3.20], face: E, y0: .09, y1: 2.39, kind: 'door', m: 'kFlute', hinge: 'L', shelves: [2.05], seed: 1 },
@@ -2786,15 +2775,17 @@ export function buildHome(artwork, layout = 'original') {
             rbox([2.45, 1.80, 3.25, 2.60], 2.64, 2.7, paper, .1, upper).name = 'Flush ceiling light'; rbox([2.5, 1.85, 3.2, 2.55], 2.635, 2.642, glow, .08, upper);
             addLight(2.4, 2.2, 2.5, 6);
 
-            // ================= clearing (pass 2): one symmetric cream coffee wall, oak-lined arched niche in the middle, doors either side (cups | games)
-            nicheW([5.51, 3.20, 6.06, 5.60], 3.95, 4.85, .45, .90, 1.95, 2.4, oakF, lightOak, 'Coffee wall 240x55');
-            box(5.735, .92, 4.4, .45, .04, .9, travertine, furniture, .006);
-            for (const z of [3.575, 5.225]) box(5.505, 1.2, z, .006, 2.34, .006, seam);
-            for (const z of [3.95, 4.85]) box(5.505, 1.2, z, .006, 2.34, .006, seam);
-            box(5.505, .5, 4.4, .006, .006, .86, seam);
-            box(5.78, 1.13, 4.20, .38, .38, .34, mat('#c9c6bf', .25, .8), furniture, .03).name = 'Espresso machine';
-            cylinder(5.8, 1.12, 4.62, .07, .36, black); cylinder(5.8, 1.35, 4.62, .06, .12, glass, furniture, .08);
-            for (const [z, c] of [[4.0, white], [4.1, clay]]) cylinder(5.66, .985, z, .04, .09, c);
+            // ================= clearing: the bath door (designer's, W wall) is framed by a built-in library: two oak-lined bookcases 30 deep,
+            // closed bases at 0.45, a bridge over the door at 2.15. The coffee station moved to the dresser facing the table.
+            { for (const [z0, z1] of [[3.20, 3.90], [4.75, 5.60]]) {
+                const t = rbox([5.76, z0, 6.06, z1], 0, .45, kFlute, .004); t.name = 'Library around the bath door: closed base'; t.userData.spec = { type: 'joinery', top: 2.70 };
+                for (const zz of [z0 + .01, z1 - .01]) box(5.91, 1.575, zz, .30, 2.25, .02, lightOak, furniture);
+                box(6.05, 1.575, (z0 + z1) / 2, .02, 2.25, z1 - z0, mat('#e9e1d2', .95), furniture);
+                for (let k = 0; k < 6; k++) { const y = .45 + k * .37; box(5.91, y, (z0 + z1) / 2, .29, .025, z1 - z0 - .03, lightOak, furniture);
+                  if (k > 0 && k < 5) { let z = z0 + .03, i = k * 3; const cols = [cream, sage, clay, linen, mat('#6f7a5c', .92), mat('#d9cdb8', .9)];
+                    while (z < z1 - .06) { const w = .025 + ((i * 7) % 4) * .008, hh = .2 + ((i * 5) % 5) * .025; if (i % 9 === 4) { z += .12; i++; continue; } box(5.95, y + .0125 + hh / 2, z + w / 2, .2, hh, w, cols[i % cols.length], furniture, .003); z += w + .003; i++; } } }
+                block([5.76, z0, 6.06, z1], 'Library'); }
+              const br = rbox([5.76, 3.90, 6.06, 4.75], 2.15, 2.70, kFlute, .004); br.name = 'Library bridge over the bath door'; box(5.91, 2.147, 4.325, .26, .006, .8, glow, upper); }
 
             // ================= hall: arched portal, coat store, shoe bench, wall lights, distributor panels
             joinery([7.40, 7.85, 8.0, 9.9], 'W', 'Hall store 205, pale oak, floor to ceiling', { m: kFlute, leaf: .5125, h: 2.70, bulk: false });
@@ -2853,16 +2844,26 @@ export function buildHome(artwork, layout = 'original') {
             box(5.95, .012, 1.65, 2.0, .015, 1.5, jute, furniture, .05); pendant(5.6, 1.55, .25); if (!readingChair) plant(7.7, .4, .7);
             art(7.98, 1.6, 1.3, .9, .6, -Math.PI / 2);
 
-            // ================= shower room: walk-in shower (warm-white glazed tile; colour stays on paint and textiles), wall-hung WC, floating oak vanity
-            box(6.715, .03, 3.83, 1.07, .04, 1.34, travertine, furniture);
-            box(6.19, 1.05, 3.83, .015, 2.0, 1.34, zellige); box(6.715, 1.05, 3.17, 1.07, 2.0, .015, zellige);
-            box(6.54, 1.0, 4.49, .72, 2.0, .012, glass, furniture); box(7.245, 1.0, 3.55, .012, 2.0, .78, glass, furniture);
-            cylinder(6.6, 2.15, 3.6, .14, .015, black, upper);
-            block([6.18, 3.16, 7.25, 4.50], 'Shower');
-            toilet(7.44, 4.8, -Math.PI / 2, 'WC (wall-hung)');
-            vanity(6.405, 5.05, 1.06, .45, Math.PI / 2); // 106: from the shower glass to the wall, no dead strips
-            { const m = mesh(new T.CircleGeometry(.25, 40), mat('#d8dcd5', .08, .9), upper); m.scale.set(1, 1.6, 1); m.rotation.y = Math.PI / 2; m.position.set(6.19, 1.45, 5.0); const ring = mesh(new T.RingGeometry(.25, .265, 40), glow, upper); ring.scale.set(1, 1.6, 1); ring.rotation.y = Math.PI / 2; ring.position.set(6.188, 1.45, 5.0); }
-            box(7.865, 1.35, 3.43, .27, 2.7, .54, plaster); // shaft, access panel kept clear
+            const steelF = mat('#dfe6e6', .4), mirrorM = mat('#d8dcd5', .08, .9);
+            // ================= shower room = the designer's PDF exactly: door in the W wall (77, Z 3.94-4.71), thick S wall closed; vanity N, wall-hung WC E, walk-in shower S
+            { const top = .85, bay = 6.645;
+              box((bay + 7.31) / 2, .485, 3.4425, 7.31 - bay, .67, .555, kWhite, furniture, .004).name = 'Vanity, basin bay';
+              box((6.18 + bay) / 2, .165, 3.4425, bay - 6.18, .03, .555, kWhite); box((6.18 + bay) / 2, .485, 3.18, bay - 6.18, .67, .02, kWhite);
+              cylinder((6.18 + bay) / 2, .37, 3.45, .17, .38, jute, furniture, .19).name = 'Laundry basket (cos rufe)';
+              box(6.745, top - .015, 3.4425, 1.13, .03, .555, kStone, furniture, .004).name = 'Vanity top, light stone';
+              cylinder(6.98, top + .07, 3.44, .225, .14, white, furniture, .19).name = 'Vessel basin 45'; cylinder(6.98, top + .135, 3.44, .19, .012, mat('#d9dad3', .2));
+              box(6.98, 1.0, 3.185, .03, .03, .14, brass);
+              const m = mesh(new T.CircleGeometry(.40, 48), mirrorM, upper); m.position.set(6.98, 1.45, 3.168); const ring = mesh(new T.RingGeometry(.40, .415, 48), glow, upper); ring.position.set(6.98, 1.45, 3.167);
+              block([6.18, 3.165, 7.31, 3.72], 'Vanity'); }
+            toilet(7.43, 4.275, -Math.PI / 2, 'WC (wall-hung, carrier N07)'); furniture.getObjectByName('WC (wall-hung, carrier N07)').scale.set(.85, 1, .85); // 56 x 35 as drawn
+            Object.assign(obstacles.findLast((o)=>o.name === 'WC (wall-hung, carrier N07)'), { x: 7.47, w: .56, z: 4.275, d: .36 });
+            box(6.965, .03, 5.17, 1.57, .04, .86, kStone, furniture).name = 'Walk-in shower floor, light stone';
+            cylinder(7.32, .052, 5.18, .05, .004, steelF);
+            box(7.742, 1.05, 5.17, .015, 2.0, .86, zellige); box(6.965, 1.05, 5.592, 1.57, 2.0, .015, zellige); box(6.188, 1.05, 5.17, .015, 2.0, .86, zellige);
+            box(7.70, 2.05, 5.17, .08, .02, .02, black, upper); cylinder(7.60, 2.03, 5.17, .12, .012, black, upper); box(7.735, 1.1, 5.17, .02, .14, .08, black);
+            box(6.54, 1.0, 4.73, .72, 2.0, .012, glass, furniture).name = 'Fixed glass screen'; obstacle(6.54, 4.73, .72, .02, 'Shower glass', true); // ends at X 6.90 (i9)
+            box(7.865, 1.35, 3.43, .27, 2.7, .54, plaster); // shaft; access zone [7.31, 3.16, 7.75, 3.72] kept clear
+            addLight(6.9, 2.3, 4.4, 3);
 
             // ================= gallery (ap. 7): laundry tower, linen, wardrobe, store
             joinery([8.25, 2.50, 8.90, 3.20], 'E', 'Washer + dryer tower, pale oak', { m: kFlute, leaf: .70 });
