@@ -93,6 +93,7 @@ export const KITCHEN_LABELS = [
     { v: 'F2', id: 'wall-3', label: 'Farfurii, căni (deasupra chiuvetei)' },
     { v: 'F2', id: 'wall-4', label: 'Cafea, conserve' },
     { v: 'F2', id: 'wall-5', label: 'Vase rar folosite' },
+    { v: 'F2', id: 'wall-6', label: 'Colț sus: rezerve', sub: 'hârtie, folie, saci · ușă care se ridică' },
     { v: 'F2', id: 'f2-pullout', label: 'Raft tras: paste, orez, conserve' },
     { v: 'F2', id: 'oven-drawer', label: 'Tăvi, vase de copt' },
     { v: 'F2', id: 'oven', label: 'Cuptor 60' },

@@ -65,13 +65,13 @@ import {layoutOptions, isLayoutVersion} from './lib/layouts.js';
 
 const params = new URLSearchParams(location.search);
 let layout = params.get('layout');
-if (!isLayoutVersion(layout) || !String(layout).startsWith('luxF')) layout = 'luxF1';
+if (layout !== 'luxF2') layout = 'luxF2';
 const notes = {
  original: '<strong>01 · Original</strong> – varianta inițială din modelul public (living în vest, bucătărie în est).',
  suite: '<strong>02 · Dormitor + dressing</strong> – variantă din modelul public.',
  social: '<strong>03 · Living + dining în ap. 7</strong> – variantă din modelul public.',
  luxF1: '<strong>F1 · Bucătăria noastră</strong> – planul designerilor, adus în 3D și finisat ca E. Livingul e în ap. 7: canapeaua L își întoarce spatele spre hol, iar TV-ul de 75" tip tablou stă pe un perete oliv, cu baghete. Daybed-ul ei de citit e la fereastra de est. Dormitorul e camera de nord a ap. 7. Biroul ei are canapea extensibilă, birou cu fața spre sud și Biblioteca. Biroul lui are rack, bicicletă și un perete de lamele de stejar. Bucătăria: blatul alb merge până în colț și se termină cu frigiderul și congelatorul, iar insula canelată de 180×95 e pe axa mesei. În locul coloanei designerilor e peretele de cafea și cămară, cu nișă arcuită.',
- luxF2: '<strong>F2 · Bucătăria designerilor</strong> – la fel ca F1, dar bucătăria e cea a designerilor, cu fronturi crem: jolly, plită 60, mașina de vase, chiuveta 80, depozitare și colț LeMans, cu dulapuri suspendate deasupra. Coloana de frigider de 72 și coloana de cuptoare stau pe retur. Insula are 190 și 3 scaune. Culoarul are acum 1,00, iar coliziunile din colț sunt rezolvate cu panouri de închidere. Peretele de cafea și cămară e același ca în F1.',
+ luxF2: '<strong>F · Pereți existenți</strong> – planul designerilor: pereții existenți rămân, bucătăria, masa și cele două birouri în ap. 6, dormitorul și livingul în ap. 7. Bucătăria e cea desenată de designeri: jolly, plită 60, mașina de vase, chiuveta 80, depozitare și colț LeMans, dulapuri suspendate până în colț, frigider side-by-side de 95 și o singură coloană de cuptor; rafturile trase umplu colțul de lângă peretele de cafea. Insula de 190 e din stejar canelat, cu 3 scaune de stejar și bouclé. Mobilierul e făcut pe măsură peste tot: nișa de citit cu daybed între două biblioteci, polița și dulapul de jocuri, holul și galeria din stejar deschis, peretele de la capul patului.',
  luxE: '<strong>E · Daybed de citit</strong> – la fel ca D, dar biroul ei nu mai are nici banca de la fereastră, nici canapeaua extensibilă. Un daybed de 90×200, lângă fereastră, e locul ei de citit; pentru oaspeți se trage a doua saltea de dedesubt (click pe ea). Fereastra rămâne liberă. Dulapul de jocuri din peretele de cafea e acum bibliotecă deschisă, iar cele 10–20 de jocuri stau în bufet.',
  luxD: '<strong>D · Fără cămară</strong> – la fel ca C, dar fără cămara walk-in. Peretele de gătit are 5 m, cu coloane pentru cuptoare și frigider lângă intrare. Insula e liberă de jur împrejur, ovală ca masa și pe aceeași axă; proviziile stau într-un dulap de cămară puțin adânc.',
  lux: '<strong>C · Trei uși</strong> – ap. 6 e partea de zi, ap. 7 cea liniștită. Biroul ei e lângă intrare; biroul lui (cu sala lui mică) e în camera de la balconul ap. 7, iar dormitorul e în camera mare, cu peretele existent păstrat, la trei uși și ~10 m distanță. Bucătăria nu e loc de trecere, iar masa ovală servește și la cine, și la jocuri. Nișa de cafea și biblioteca sunt arcuite (holul nu mai are arcadă), Canapeaua L are 290 cm și privește spre un perete de cărți cu TV; ea are o bancă de citit între biblioteci, la fereastra biroului ei. Minimalism cald: stejar, salvie, in, lumină ascunsă.',
@@ -95,7 +95,7 @@ window.__scene = scene;
 const L = document.getElementById('layouts');
 function renderLayouts(){
  L.innerHTML = '';
- for (const o of layoutOptions.filter((o) => o.id.startsWith('luxF'))) {
+ for (const o of layoutOptions.filter((o) => o.id === 'luxF2')) {
   const b = document.createElement('button');
   b.setAttribute('aria-pressed', String(o.id === layout));
   b.innerHTML = `<span class="num">${o.number}</span>${o.name}`;

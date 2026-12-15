@@ -2459,7 +2459,7 @@ export function buildHome(artwork, layout = 'original') {
             // ---------- click-to-open units (shared by D/E and F). Runtime (hover, click, animation, labels): lib/kitchen-units.js; label text: lib/kitchen-labels.js.
             // units = one spec per moving front (see the D kitchen below); ISLAND = the flute grid of a fluted island, or null; text = Map id -> { label, sub }.
             const buildUnits = (units, ISLAND, text)=>{
-                globalThis.__unitSpecs = units.map((u)=>({ id: u.id, rect: u.rect, face: u.face, y0: u.y0, y1: u.y1, kind: u.kind })); // read by the design harness
+                globalThis.__unitSpecs = units.map((u)=>({ id: u.id, rect: u.rect, face: u.face, y0: u.y0, y1: u.y1, kind: u.kind, hinge: u.hinge })); // read by the design harness
                 const dark = mat('#4b4238', .9), carcass = mat('#efe9df', .85), steel = mat('#dfe6e6', .4), pal = [mat('#c9b48e'), mat('#8f9b7a'), mat('#b8775a'), mat('#e6dccb'), mat('#6d6252'), mat('#d8c7a0'), mat('#9aa7a8'), white];
                 const W = 'W', E = 'E', N = 'N', S = 'S';
                 const M = { sage, sageDeep, kOak, kWhite, oakF, black, oak: kOak, cream: kWhite, lightOak, kFlute }, ROT = { N: Math.PI, S: 0, W: -Math.PI / 2, E: Math.PI / 2 }, SGN = { N: -1, S: 1, W: 1, E: -1 };
@@ -3022,12 +3022,12 @@ export function buildHome(artwork, layout = 'original') {
                     const R0 = 9.30, run = C([0, R0, 4.10, 9.9]);
                     box(run.x, .49, run.z, run.w, .78, run.d, kWhite); box(run.x, .05, R0 + .06, run.w - .02, .1, .03, glow);
                     box(run.x, .9, run.z, run.w + .01, .04, run.d + .01, kStone, furniture, .006).name = 'Worktop, light stone';
-                    box(1.75, 1.185, 9.888, 3.5, .53, .02, kStone).name = 'Splash, light stone';
+                    box(2.05, 1.185, 9.888, 4.10, .53, .02, kStone).name = 'Splash, light stone, into the corner';
                     box(.13, 1.925, 9.74, .26, .95, .32, kWhite, upper); box(2.16, 1.925, 9.74, 2.60, .95, .32, kWhite, upper);
                     box(3.48, 1.925, 9.74, .04, .95, .32, kWhite, upper).name = 'Wall-cabinet filler';
-                    box(3.80, 1.925, 9.60, .60, .95, .60, kWhite, upper).name = 'Corner wall cabinet 60x60, flush with the oven column (over the blind corner unit)'; box(3.80, 1.444, 9.60, .56, .006, .56, glow, upper);
+                    box(3.80, 1.925, 9.74, .60, .95, .32, kWhite, upper).name = 'Corner wall cabinet 60, same line as the run, lift-up door (against the oven column side)';
                     box(.56, 1.97, 9.74, .60, .86, .32, kWhite, upper).name = 'Hood (integrated, ducted W)'; box(.56, 1.53, 9.74, .58, .02, .30, steelF, upper); box(.56, 1.518, 9.70, .5, .004, .2, glow, upper);
-                    box(1.75, 1.443, 9.62, 3.4, .01, .03, glow, upper);
+                    box(2.05, 1.443, 9.62, 4.06, .01, .03, glow, upper);
                     box(.56, .927, 9.60, .58, .012, .5, black, furniture, .01).name = 'Hob 60';
                     for (const xx of [-.14, .14]) for (const zz of [-.12, .12]){ const ring = mesh(new T.TorusGeometry(.08, .004, 5, 28), mat('#8a918a')); ring.rotation.x = -Math.PI / 2; ring.position.set(.56 + xx, .936, 9.60 + zz); }
                     sink(1.86, .92, 9.60, .7, .44, Math.PI);
@@ -3047,7 +3047,15 @@ export function buildHome(artwork, layout = 'original') {
                     for (let x = .745; x <= 2.60; x += .025) cylinder(x, .49, 7.775, .0125, .80, kFlute);
                     ISLAND = { N: 7.78, S: 8.30, x0: .735, x1: 2.605, step: .025, y0: .11, y1: .89 };
                     block([.72, 7.33, 2.62, 8.30], 'Island');
-                    for (const x of [1.05, 1.65, 2.26]) { cylinder(x, .63, 7.32, .225, .04, lightOak, furniture); cylinder(x, .32, 7.32, .025, .6, black); cylinder(x, .015, 7.32, .17, .03, black); const ring = mesh(new T.TorusGeometry(.15, .008, 6, 28), black); ring.rotation.x = -Math.PI / 2; ring.position.set(x, .25, 7.32); obstacle(x, 7.32, .45, .45, 'Stool', true); }
+                    // counter stools (owner, Dec 15): light oak frame like the island, boucle seat 65 high, low curved back, oak footrest
+                    for (const x of [1.05, 1.65, 2.26]) { const z = 7.24;
+                      for (const [dx, dz] of [[-.17, -.16], [.17, -.16], [-.17, .16], [.17, .16]]) cylinder(x + dx, .29, z + dz, .017, .58, lightOak, furniture, .014);
+                      for (const dz of [-.16, .16]) box(x, .24, z + dz, .34, .022, .022, lightOak, furniture, .006);
+                      for (const dx of [-.17, .17]) box(x + dx, .24, z, .022, .022, .32, lightOak, furniture, .006);
+                      rbox([x - .20, z - .19, x + .20, z + .19], .58, .615, lightOak, .04); rbox([x - .19, z - .18, x + .19, z + .18], .615, .665, boucle, .06).name = 'Counter stool, oak + boucle seat';
+                      for (const dx of [-.15, .15]) box(x + dx, .73, z - .17, .022, .14, .022, lightOak, furniture, .006);
+                      rbox([x - .20, z - .195, x + .20, z - .155], .79, .87, lightOak, .015).name = 'Counter stool back rail, oak';
+                      obstacle(x, z, .42, .40, 'Stool', true); }
                     for (const x of [1.04, 1.67, 2.30]) { cylinder(x, 2.21, 7.815, .004, .98, black, upper); sphere(x, 1.71, 7.815, .11, mat('#f4efe6', .5), upper, 1, .9, 1).name = 'Opal pendant 22'; sphere(x, 1.70, 7.815, .04, glow, upper); }
                     addLight(1.67, 1.9, 7.815, 4);
                     rbox([1.90, 7.90, 2.35, 8.20], .92, .945, lightOak, .02).name = 'Oak board'; cylinder(1.20, 1.005, 8.05, .045, .17, mat('#d9d0c0', .7), furniture, .035).name = 'Stoneware vase';
@@ -3065,7 +3073,7 @@ export function buildHome(artwork, layout = 'original') {
                         ...[[0, .26, 'wall-1'], [.86, 1.46, 'wall-2'], [1.46, 2.26, 'wall-3'], [2.26, 2.86, 'wall-4']].map(([a, b, id], i)=>(
                             { id, rect: [a, 9.58, b, 9.9], face: N, y0: 1.45, y1: 2.40, kind: 'door', hinge: 'T', m: 'cream', shelves: [1.75, 2.08], seed: i })),
                         { id: 'wall-5', rect: [2.86, 9.58, 3.46, 9.9], face: N, y0: 1.45, y1: 2.40, kind: 'door', hinge: 'R', m: 'cream', shelves: [1.75, 2.08], seed: 4 },
-                        { id: 'wall-6', rect: [3.50, 9.30, 4.10, 9.90], face: W, y0: 1.45, y1: 2.40, kind: 'door', hinge: 'R', m: 'cream', shelves: [1.75, 2.08], seed: 5 },
+                        { id: 'wall-6', rect: [3.50, 9.58, 4.10, 9.90], face: N, y0: 1.45, y1: 2.40, kind: 'door', hinge: 'T', m: 'cream', shelves: [1.75, 2.08], seed: 5 },
                         { id: 'f2-pullout', rect: [3.38, 7.17, 3.85, 7.72], face: W, y0: .03, y1: T1, kind: 'pullout', m: 'cream', out: .42, fill: 'larder', shelves: [.25, .65, 1.05, 1.45, 1.85] },
                         { id: 'freezer', rect: [3.38, 7.72, 4.1, 8.12], face: W, y0: .10, y1: 1.80, kind: 'door', hinge: 'L', m: 'cream', handle: 'v', fill: 'fridge', shelves: [.35, .6, .85, 1.1, 1.35, 1.6] },
                         { id: 'fridge', rect: [3.38, 8.12, 4.1, 8.67], face: W, y0: .10, y1: 1.80, kind: 'door', hinge: 'R', m: 'cream', handle: 'v', fill: 'fridge', shelves: [.45, .8, 1.15, 1.5] },

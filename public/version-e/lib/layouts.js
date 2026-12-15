@@ -16,14 +16,9 @@ export const layoutOptions = [
         number: 'E'
     },
     {
-        id: 'luxF1',
-        name: 'Bucătăria noastră',
-        number: 'F1'
-    },
-    {
         id: 'luxF2',
-        name: 'Bucătăria designerilor',
-        number: 'F2'
+        name: 'Pereți existenți',
+        number: 'F'
     }
 ];
 export function isLayoutVersion(value) {
