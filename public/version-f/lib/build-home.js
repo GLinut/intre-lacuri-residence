@@ -2786,7 +2786,12 @@ export function buildHome(artwork, layout = 'original') {
                   if (k > 0 && k < 5) { let z = z0 + .03, i = k * 3; const cols = [cream, sage, clay, linen, mat('#6f7a5c', .92), mat('#d9cdb8', .9)];
                     while (z < z1 - .06) { const w = .025 + ((i * 7) % 4) * .008, hh = .2 + ((i * 5) % 5) * .025; if (i % 9 === 4) { z += .12; i++; continue; } box(5.95, y + .0125 + hh / 2, z + w / 2, .2, hh, w, cols[i % cols.length], furniture, .003); z += w + .003; i++; } } }
                 block([5.76, z0, 6.06, z1], 'Library'); }
-              const br = rbox([5.76, 3.90, 6.06, 4.75], 2.15, 2.70, kFlute, .004); br.name = 'Library bridge over the bath door'; box(5.91, 2.147, 4.325, .26, .006, .8, glow, upper); }
+              const br = rbox([5.76, 3.90, 6.06, 4.75], 2.15, 2.70, kFlute, .004); br.name = 'Library bridge over the bath door'; box(5.91, 2.147, 4.325, .26, .006, .8, glow, upper); 
+              // filomuro door (owner, Dec 15): frameless, flush with the wall face (X 6.06) at the back of the oak-lined library portal,
+              // painted like the wall, 3 mm shadow line, concealed hinges, recessed brass pull. Opening 77 x 210 as in the designer's PDF.
+              box(6.072, 1.055, 4.325, .022, 2.112, .782, mat('#4f4840', .9), upper).name = 'Filomuro shadow line';
+              box(6.066, 1.05, 4.325, .022, 2.10, .770, mat('#ece7de', .85), upper).name = 'Filomuro door 77x210, flush, painted like the wall';
+              box(6.054, 1.05, 4.66, .006, .16, .022, brass, upper).name = 'Recessed pull'; }
 
             // ================= hall: arched portal, coat store, shoe bench, wall lights, distributor panels
             joinery([7.40, 7.85, 8.0, 9.9], 'W', 'Hall store 205, pale oak, floor to ceiling', { m: kFlute, leaf: .5125, h: 2.70, bulk: false });
